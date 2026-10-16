@@ -1079,7 +1079,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9706779
+      value: 0.94202787
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1087,7 +1087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.24038398
+      value: -0.33553475
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalRotation.z
@@ -1099,7 +1099,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -27.818
+      value: -39.21
       objectReference: {fileID: 0}
     - target: {fileID: 400004, guid: 126d619cf4daa52469682f85c1378b4a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -3380,7 +3380,7 @@ MonoBehaviour:
   _usesHandPose: 1
   _handPose:
     _handedness: 0
-    _fingersFreedom: 0200000002000000010000000100000000000000
+    _fingersFreedom: 0200000002000000010000000100000000000000i
     _jointRotations:
     - {x: -0.06665304, y: 0.3969201, z: -0.5750258, w: 0.71229}
     - {x: 0.2201137, y: -0.05016914, z: 0.08162888, w: 0.9707573}
@@ -3403,7 +3403,7 @@ MonoBehaviour:
     - {x: 0.1151107, y: 0.04873112, z: -0.001109484, w: 0.992156}
   _targetHandPose:
     _handedness: 1
-    _fingersFreedom: 0200000002000000010000000100000002000000
+    _fingersFreedom: 0200000002000000010000000100000002000000i
     _jointRotations:
     - {x: -0.045083456, y: -0.42330262, z: 0.5771178, w: 0.69693434}
     - {x: 0.17482819, y: 0.05390311, z: -0.07921296, w: 0.979926}
@@ -3619,6 +3619,90 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.4110546, y: 1.5160393, z: 6.3040657}
   m_Center: {x: 0, y: -0.22820625, z: 3.2441783}
+--- !u!1001 &744633686
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3087869544926961686, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_Name
+      value: PuzlesVR_Solo
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.671287
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.000001112825
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7439610093882537478, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2403685895520700593, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 7652109764534527536, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6668315875673977950, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3602171984466882043, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3199531349625506561, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6046230179818464656, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6315044004420687771, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3275239109453201678, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2172499312511131629, guid: e9efb2d547499d74fa288022087b4619, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: e9efb2d547499d74fa288022087b4619, type: 3}
 --- !u!1001 &791471925
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4276,7 +4360,7 @@ MonoBehaviour:
   _usesHandPose: 1
   _handPose:
     _handedness: 0
-    _fingersFreedom: 0200000002000000010000000100000000000000
+    _fingersFreedom: 0200000002000000010000000100000000000000i
     _jointRotations:
     - {x: -0.06665304, y: 0.3969201, z: -0.5750258, w: 0.71229}
     - {x: 0.2201137, y: -0.05016914, z: 0.08162888, w: 0.9707573}
@@ -4299,7 +4383,7 @@ MonoBehaviour:
     - {x: 0.1151107, y: 0.04873112, z: -0.001109484, w: 0.992156}
   _targetHandPose:
     _handedness: 0
-    _fingersFreedom: 0200000002000000010000000100000002000000
+    _fingersFreedom: 0200000002000000010000000100000002000000i
     _jointRotations:
     - {x: -0.045083422, y: 0.42330262, z: -0.57711774, w: 0.6969344}
     - {x: 0.17482819, y: -0.053903103, z: 0.07921296, w: 0.979926}
@@ -8165,8 +8249,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 720330923644444511}
-        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual,
-          Oculus.Interaction
+        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual, Oculus.Interaction
         m_MethodName: set_ForceOffVisibility
         m_Mode: 6
         m_Arguments:
@@ -8181,8 +8264,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 720330923644444511}
-        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual,
-          Oculus.Interaction
+        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual, Oculus.Interaction
         m_MethodName: set_ForceOffVisibility
         m_Mode: 6
         m_Arguments:
@@ -9253,8 +9335,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4652491848584342539}
-        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual,
-          Oculus.Interaction
+        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual, Oculus.Interaction
         m_MethodName: set_ForceOffVisibility
         m_Mode: 6
         m_Arguments:
@@ -9269,8 +9350,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4652491848584342539}
-        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual,
-          Oculus.Interaction
+        m_TargetAssemblyTypeName: Oculus.Interaction.Input.Visuals.ControllerVisual, Oculus.Interaction
         m_MethodName: set_ForceOffVisibility
         m_Mode: 6
         m_Arguments:
@@ -10072,3 +10152,4 @@ SceneRoots:
   - {fileID: 543505688}
   - {fileID: 1385810472}
   - {fileID: 1374654045}
+  - {fileID: 744633686}
