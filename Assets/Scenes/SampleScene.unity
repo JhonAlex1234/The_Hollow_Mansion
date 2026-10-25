@@ -13443,7 +13443,7 @@ MonoBehaviour:
   maxOpenAngle: 90
   closeSpeed: 40
   sensitivity: 1
-  isUnlocked: 1
+  isUnlocked: 0
 --- !u!114 &2130537548 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9092573712440102090, guid: 10e0e8215345b5342944dcd909597e28, type: 3}
