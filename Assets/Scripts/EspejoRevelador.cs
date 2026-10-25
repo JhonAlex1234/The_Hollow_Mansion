@@ -10,8 +10,6 @@ public class EspejoRevelador : MonoBehaviour
     [SerializeField] private TMP_Text mensajeReverso;
     [SerializeField, Min(0.1f)] private float distanciaMaxima = 1.5f;
     [SerializeField] private bool conservarRevelado;
-    [Header("Diagnóstico durante Play")]
-    [SerializeField] private string estadoActual;
 
     private bool descubierto;
 
@@ -32,8 +30,6 @@ public class EspejoRevelador : MonoBehaviour
 
     private void OnDisable()
     {
-        // Al desactivar este componente, el texto vuelve a mostrarse.
-        // Facilita comprobar la posición del texto por separado del detector.
         MostrarMensajes(true);
     }
 
@@ -48,13 +44,11 @@ public class EspejoRevelador : MonoBehaviour
     {
         if (!linternaEspecial.FocoListo)
         {
-            estadoActual = "Foco apagado, inactivo o no es Spot";
             return false;
         }
 
         if (linternaEspecial.PuntosDeAgarre == 0)
         {
-            estadoActual = "El Grabbable asignado no registra el agarre";
             return false;
         }
 
@@ -66,17 +60,13 @@ public class EspejoRevelador : MonoBehaviour
         // Así puede iluminarse cualquier punto de la superficie, no solo su centro.
         if (!Physics.Raycast(origen, foco.transform.forward, out RaycastHit impacto, alcance))
         {
-            estadoActual = "El eje del foco no toca ningún collider";
             return false;
         }
 
         if (impacto.collider != superficie)
         {
-            estadoActual = "El foco toca primero: " + impacto.collider.name;
             return false;
         }
-
-        estadoActual = "Espejo iluminado; texto visible";
         return true;
     }
 

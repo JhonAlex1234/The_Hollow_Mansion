@@ -51,7 +51,7 @@ public class PuzleCajaFuerte : MonoBehaviour
         if (tiempoCorrecto < segundosEstables) return;
 
         Abierta = true;
-        Debug.Log("Caja fuerte abierta: combinación correcta.", this);
+
         alAbrir.Invoke();
     }
 

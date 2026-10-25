@@ -15,6 +15,10 @@ public class MetaXRKeyBridge : MonoBehaviour
 
     private bool wasGrabbed;
     private bool inserted;
+    private bool locked;
+
+    [Header("Optional Meta grab interactables")]
+    [SerializeField] private Behaviour[] grabInteractablesToDisable;
 
     public bool IsGrabbed =>
         metaGrabbable != null &&
@@ -45,6 +49,8 @@ public class MetaXRKeyBridge : MonoBehaviour
 
     private void Update()
     {
+        if (locked) return;
+
         bool isGrabbed = IsGrabbed;
 
         if (isGrabbed == wasGrabbed)
@@ -67,11 +73,6 @@ public class MetaXRKeyBridge : MonoBehaviour
                 keyRigidbody.useGravity = false;
             }
 
-            Debug.Log(
-                isGrabbed
-                    ? "✋ Llave agarrada para girar"
-                    : "🔑 Llave soltada dentro de cerradura"
-            );
 
             return;
         }
@@ -133,6 +134,35 @@ public class MetaXRKeyBridge : MonoBehaviour
             keyRigidbody.useGravity = false;
         }
 
-        Debug.Log("🔒 Llave conectada al mecanismo de giro");
+    }
+
+    // Bloqueo inmediato cuando la cerradura llega al angulo final.
+    public void BloquearLlave()
+    {
+        if (locked) return;
+        locked = true;
+        inserted = true;
+        wasGrabbed = false;
+
+        // Primero deshabilitamos los puntos de interaccion (mano, mando y rayo).
+        if (grabInteractablesToDisable != null)
+        {
+            foreach (Behaviour interactable in grabInteractablesToDisable)
+            {
+                if (interactable != null)
+                    interactable.enabled = false;
+            }
+        }
+
+        // Despues desactivamos los componentes base de agarre.
+        if (metaGrabbable != null) metaGrabbable.enabled = false;
+        if (xrGrab != null) xrGrab.enabled = false;
+
+        if (keyRigidbody != null)
+        {
+            keyRigidbody.useGravity = false;
+            keyRigidbody.isKinematic = true;
+        }
+
     }
 }

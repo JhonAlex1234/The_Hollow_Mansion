@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -19,6 +19,9 @@ public class KeyTurnController : MonoBehaviour
     [Header("Turn Settings")]
     [Range(0.1f, 3f)]
     public float sensitivity = 1f;
+
+    [Header("Door")]
+    public VRDoorController doorController;
 
     [Range(0.5f, 1f)]
     public float unlockThreshold = 1f;
@@ -87,14 +90,14 @@ public class KeyTurnController : MonoBehaviour
             keySnapPoint.rotation
         );
 
-        // Una vez insertada, la llave queda bloqueada fÌsicamente.
+        // Una vez insertada, la llave queda bloqueada f√≠sicamente.
         if (keyRb != null)
         {
             keyRb.isKinematic = true;
             keyRb.useGravity = false;
         }
 
-        // Avisamos al Bridge de que la llave est· insertada.
+        // Avisamos al Bridge de que la llave est√° insertada.
         if (bridge != null)
         {
             bridge.LockIntoSocket();
@@ -104,8 +107,7 @@ public class KeyTurnController : MonoBehaviour
         // A partir de ahora KeyTurnController controla la pose.
         socket.socketActive = false;
 
-        Debug.Log("?? XR Socket desactivado. Control manual activado.");
-        Debug.Log("?? Llave insertada");
+
     }
 
 
@@ -132,12 +134,11 @@ public class KeyTurnController : MonoBehaviour
             turning = false;
             activeHand = null;
 
-            Debug.Log("? Llave soltada");
         }
 
         wasGrabbed = grabbed;
 
-        // Mientras est· agarrada, leemos el giro del mando.
+        // Mientras est√° agarrada, leemos el giro del mando.
         if (turning && activeHand != null && !unlocked)
         {
             UpdateTurn();
@@ -160,8 +161,8 @@ public class KeyTurnController : MonoBehaviour
             return;
         }
 
-        // Determinamos quÈ mando est· agarrando la llave
-        // comprobando cu·l est· m·s cerca.
+        // Determinamos qu√© mando est√° agarrando la llave
+        // comprobando cu√°l est√° m√°s cerca.
         float leftDistance = Vector3.Distance(
             leftHand.position,
             key.transform.position
@@ -175,18 +176,18 @@ public class KeyTurnController : MonoBehaviour
         if (leftDistance < rightDistance)
         {
             activeHand = leftHand;
-            Debug.Log("?? Girando con mano izquierda");
+
         }
         else
         {
             activeHand = rightHand;
-            Debug.Log("?? Girando con mano derecha");
+
         }
 
-        // Guardamos la rotaciÛn inicial del mando.
+        // Guardamos la rotaci√≥n inicial del mando.
         handStartRotation = activeHand.rotation;
 
-        // Permite continuar desde una rotaciÛn parcial
+        // Permite continuar desde una rotaci√≥n parcial
         // si soltamos y volvemos a agarrar.
         progressWhenGrabbed = turnProgress;
 
@@ -200,17 +201,10 @@ public class KeyTurnController : MonoBehaviour
 
     private void UpdateTurn()
     {
-        float controllerAngle = Quaternion.Angle(
-            handStartRotation,
-            activeHand.rotation
-        );
-
-        Debug.Log(
-            $"GIRO MANO: {controllerAngle:F1}∞"
-        );
 
 
-        // Calculamos cu·nto ha rotado el mando desde
+
+        // Calculamos cu√°nto ha rotado el mando desde
         // el momento en que agarramos la llave.
         Quaternion delta =
             Quaternion.Inverse(handStartRotation) *
@@ -246,10 +240,6 @@ public class KeyTurnController : MonoBehaviour
         );
 
 
-        Debug.Log(
-            $"PROGRESO LLAVE: {turnProgress:F2}"
-        );
-
 
         ApplyKeyPose();
 
@@ -280,7 +270,7 @@ public class KeyTurnController : MonoBehaviour
         if (key == null)
             return;
 
-        // Interpolamos ˙nicamente entre las dos
+        // Interpolamos √∫nicamente entre las dos
         // orientaciones que hemos definido en la cerradura.
         Quaternion targetRotation =
             Quaternion.Slerp(
@@ -289,7 +279,7 @@ public class KeyTurnController : MonoBehaviour
                 turnProgress
             );
 
-        // La posiciÛn NO cambia.
+        // La posici√≥n NO cambia.
         // La llave permanece dentro de la cerradura.
         key.transform.SetPositionAndRotation(
             keySnapPoint.position,
@@ -314,6 +304,12 @@ public class KeyTurnController : MonoBehaviour
 
         ApplyKeyPose();
 
-        Debug.Log("?? CERRADURA DESBLOQUEADA");
+        if (bridge != null) bridge.BloquearLlave();
+
+
+        if (doorController != null)
+        {
+            doorController.UnlockDoor();
+        }
     }
 }

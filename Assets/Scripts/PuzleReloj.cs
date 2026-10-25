@@ -17,6 +17,10 @@ public class PuzleReloj : MonoBehaviour
     [SerializeField, Range(0.1f, 14f)] private float toleranciaGrados = 4f;
     [SerializeField, Min(0.1f)] private float segundosEnPosicion = 1f;
 
+    [Header("Calibración de manecillas")]
+    [SerializeField] private float offsetHoras = 0f;
+    [SerializeField] private float offsetMinutos = 0f;
+
     [Header("Acción al resolver")]
     [SerializeField] private UnityEvent alResolver = new UnityEvent();
 
@@ -41,26 +45,34 @@ public class PuzleReloj : MonoBehaviour
         if (horasEntreNumeros)
             horas += minutoObjetivo * 0.5f;
 
-        bool correcta = Coincide(ejeHoras, horas)
-            && Coincide(ejeMinutos, minutoObjetivo * 6f);
+        bool correcta = Coincide(ejeHoras, horas, offsetHoras)
+            && Coincide(ejeMinutos, minutoObjetivo * 6f, offsetMinutos);
 
         tiempoCorrecto = correcta ? tiempoCorrecto + Time.deltaTime : 0f;
         if (tiempoCorrecto < segundosEnPosicion)
             return;
 
         Resuelto = true;
-        Debug.Log($"Puzle resuelto: reloj a las {horaObjetivo:00}:{minutoObjetivo:00}.", this);
+
         alResolver.Invoke();
     }
 
-    private bool Coincide(Transform eje, float objetivo)
+    private bool Coincide(Transform eje, float objetivo, float offset)
     {
-        // Medimos la dirección de la aguja en el espacio del reloj:
-        // arriba = 12, derecha = 3, abajo = 6, izquierda = 9.
-        // Permite mover o girar todo el reloj sin cambiar la solución.
         Vector3 direccion = transform.InverseTransformDirection(eje.up);
-        float angulo = Mathf.Atan2(direccion.x, direccion.y) * Mathf.Rad2Deg;
-        return Mathf.Abs(Mathf.DeltaAngle(angulo, objetivo)) <= toleranciaGrados;
+
+        float angulo = Mathf.Atan2(
+            direccion.x,
+            direccion.y
+        ) * Mathf.Rad2Deg;
+
+        float anguloCorregido = angulo + offset;
+
+        float diferencia = Mathf.Abs(
+            Mathf.DeltaAngle(anguloCorregido, objetivo)
+        );
+
+        return diferencia <= toleranciaGrados;
     }
 
     public void ReiniciarPuzle()
