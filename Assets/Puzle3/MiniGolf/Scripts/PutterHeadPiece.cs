@@ -1,3 +1,4 @@
+
 using Oculus.Interaction;
 using UnityEngine;
 
@@ -8,29 +9,81 @@ namespace MiniGolf
     {
         private Grabbable grabbable;
         private Rigidbody body;
+        private ControllerPutterGrab directGrab;
 
-        public bool IsHeld => grabbable && grabbable.GrabPoints.Count > 0;
+        public bool IsHeld
+        {
+            get
+            {
+                if (!grabbable)
+                    grabbable = GetComponent<Grabbable>();
+
+                if (!directGrab)
+                    directGrab = GetComponent<ControllerPutterGrab>();
+
+                bool metaHeld = grabbable &&
+                    grabbable.GrabPoints.Count > 0;
+
+                bool gripHeld = directGrab &&
+                    directGrab.IsHeld;
+
+                return metaHeld || gripHeld;
+            }
+        }
 
         private void Awake()
         {
             grabbable = GetComponent<Grabbable>();
             body = GetComponent<Rigidbody>();
+            directGrab = GetComponent<ControllerPutterGrab>();
         }
 
         public void AttachTo(Transform socket)
         {
-            if (!grabbable) grabbable = GetComponent<Grabbable>();
-            if (!body) body = GetComponent<Rigidbody>();
-            // The user releases the piece near the socket before the snap runs.
-            foreach (var interactable in GetComponents<GrabInteractable>()) interactable.enabled = false;
-            foreach (var interactable in GetComponents<RayInteractable>()) interactable.enabled = false;
+            if (!grabbable)
+                grabbable = GetComponent<Grabbable>();
+
+            if (!body)
+                body = GetComponent<Rigidbody>();
+
+            if (!directGrab)
+                directGrab = GetComponent<ControllerPutterGrab>();
+
+            // Desactivar los interactores
+            foreach (var interactable in
+                GetComponents<GrabInteractable>())
+                interactable.enabled = false;
+
+            foreach (var interactable in
+                GetComponents<RayInteractable>())
+                interactable.enabled = false;
+
+            foreach (var interactable in
+                GetComponents<DistanceGrabInteractable>())
+                interactable.enabled = false;
+
+            // Liberar el agarre directo
+            if (directGrab)
+            {
+                directGrab.ForceRelease();
+                directGrab.enabled = false;
+            }
+
             grabbable.enabled = false;
+
+            // Detener las físicas
             body.isKinematic = true;
             body.detectCollisions = false;
-            foreach (var collider in GetComponents<Collider>()) collider.enabled = false;
+
+            foreach (var collider in GetComponents<Collider>())
+                collider.enabled = false;
+
+            // Acoplar al palo
             transform.SetParent(socket, false);
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
+
+            Debug.Log("MINIGOLF: Cabeza ensamblada correctamente.");
         }
     }
 }

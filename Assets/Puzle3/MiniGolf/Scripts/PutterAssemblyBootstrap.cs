@@ -1,3 +1,5 @@
+using Oculus.Interaction;
+using Oculus.Interaction.Surfaces;
 using UnityEngine;
 
 namespace MiniGolf
@@ -5,7 +7,7 @@ namespace MiniGolf
     /// <summary>Turns the original putter into two grabbable pieces in this puzzle variant.</summary>
     public sealed class PutterAssemblyBootstrap : MonoBehaviour
     {
-        [Min(0.03f)] public float snapDistance = 0.12f;
+        [Min(0.03f)] public float snapDistance = 0.20f;
         public Vector3 looseHeadOffset = new Vector3(0.55f, 0.025f, 0f);
         public Transform headSpawn;
         public Transform shaftSpawn;
@@ -70,6 +72,12 @@ namespace MiniGolf
                 looseCollider.center = Vector3.zero;
                 looseCollider.isTrigger = false; // The loose head must collide with the floor.
             }
+            var colliderSurface = loose.GetComponent<ColliderSurface>();
+
+            if (colliderSurface != null && looseCollider != null)
+            {
+                colliderSurface.InjectAllColliderSurface(looseCollider);
+            }
             var looseBody = loose.GetComponent<Rigidbody>();
             if (looseBody)
             {
@@ -79,6 +87,9 @@ namespace MiniGolf
             }
             var headGrabbable = loose.GetComponent<Oculus.Interaction.Grabbable>();
             if (headGrabbable) headGrabbable.MaxGrabPoints = 1;
+            var headDirectGrab = loose.AddComponent<ControllerPutterGrab>();
+            headDirectGrab.grabDistance = 0.18f;
+
             var piece = loose.AddComponent<PutterHeadPiece>();
 
             var socket = new GameObject("AcopleCabeza").transform;
@@ -109,6 +120,14 @@ namespace MiniGolf
                 shaftCollider.size = new Vector3(0.075f, 0.9f, 0.075f);
                 shaftCollider.isTrigger = false;
             }
+
+            var shaftSurface = shaft.GetComponent<ColliderSurface>();
+
+            if (shaftSurface != null && shaftCollider != null)
+            {
+                shaftSurface.InjectAllColliderSurface(shaftCollider);
+            }
+
             var shaftBody = shaft.GetComponent<Rigidbody>();
             if (shaftBody)
             {
@@ -124,15 +143,14 @@ namespace MiniGolf
             // Controller input moves only this shaft; the loose head keeps Meta grabbing.
             foreach (var interactable in shaft.GetComponents<Oculus.Interaction.GrabInteractable>())
                 interactable.enabled = false;
-            foreach (var interactable in shaft.GetComponents<Oculus.Interaction.RayInteractable>())
-                interactable.enabled = false;
+            foreach (var interactable in shaft.GetComponents<Oculus.Interaction.RayInteractable>()){
+                interactable.enabled = true;
+            }
             var directGrab = shaft.AddComponent<ControllerPutterGrab>();
             putter.directGrab = directGrab;
             if (putter.ball)
             {
-                var ballGrab = putter.ball.gameObject.AddComponent<ControllerPutterGrab>();
-                ballGrab.grabDistance = 0.18f;
-                putter.ball.directGrab = ballGrab;
+                putter.ball.directGrab = null;
                 putter.ball.resetIfFallen = false;
             }
             originalPutter.gameObject.SetActive(false);

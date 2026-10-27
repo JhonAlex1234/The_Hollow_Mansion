@@ -19,12 +19,14 @@ namespace MiniGolf
         private OVRInput.Controller heldController;
         private Vector3 localPosition;
         private Quaternion localRotation;
+        private GolfBall golfBall;
 
         private void Start()
         {
             rig = FindAnyObjectByType<OVRCameraRig>();
             grabCollider = GetComponent<Collider>();
             body = GetComponent<Rigidbody>();
+            golfBall = GetComponent<GolfBall>();
             if (!rig) Debug.LogError("MINIGOLF: falta OVRCameraRig para agarrar la pieza.", this);
         }
 
@@ -36,8 +38,8 @@ namespace MiniGolf
 
             if (IsHeld)
             {
-                if (!GripPressed(heldController)) ForceRelease();
-                else FollowHand();
+                if (!GripPressed(heldController))
+                    ForceRelease();
             }
             else
             {
@@ -61,8 +63,8 @@ namespace MiniGolf
         private void TryGrab(Transform anchor, OVRInput.Controller controller)
         {
             if (!anchor || !grabCollider) return;
-            var ball = GetComponent<GolfBall>();
-            if (ball && ball.Holed) return;
+            if (golfBall != null && golfBall.Holed)
+                return;
             if (controller == OVRInput.Controller.LTouch && leftOwner) return;
             if (controller == OVRInput.Controller.RTouch && rightOwner) return;
             Vector3 closest = grabCollider.ClosestPoint(anchor.position);
@@ -72,10 +74,10 @@ namespace MiniGolf
             heldController = controller;
             if (controller == OVRInput.Controller.LTouch) leftOwner = this;
             else rightOwner = this;
-            body.isKinematic = true;
-            body.useGravity = false;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
+            body.useGravity = false;
+            body.isKinematic = true;
             localPosition = anchor.InverseTransformPoint(transform.position);
             localRotation = Quaternion.Inverse(anchor.rotation) * transform.rotation;
             Debug.Log("MINIGOLF_OBJECT_GRABBED: " + name + " / " + controller, this);
