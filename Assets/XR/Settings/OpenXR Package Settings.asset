@@ -24,12 +24,15 @@ MonoBehaviour:
   - {fileID: 4486423013813194013}
   - {fileID: 3410287479883675534}
   - {fileID: 6618609414079357988}
+  - {fileID: 8335558970143793199}
+  - {fileID: 3595517625567616095}
   - {fileID: 3118600941058618114}
   - {fileID: -3552744997964363994}
   - {fileID: 527033581060646507}
   - {fileID: -8184437179687878276}
   - {fileID: -6232012729603219348}
   - {fileID: 4366777949632524916}
+  - {fileID: -4085046302244821582}
   - {fileID: 2071249661252519125}
   - {fileID: 8894524273255058670}
   - {fileID: -1953611009136219174}
@@ -44,9 +47,6 @@ MonoBehaviour:
   - {fileID: 138960373554439275}
   - {fileID: 2584677427163035406}
   - {fileID: 3288312810031572795}
-  - {fileID: -4085046302244821582}
-  - {fileID: 3595517625567616095}
-  - {fileID: 8335558970143793199}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b862ee14fb479fbfe5fffe655d3ed3, type: 3}
   m_Name: MetaQuestTouchProControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Pro Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestpro
@@ -713,7 +713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7365b139f7aec43b23d26b7a48b5a6, type: 3}
   m_Name: MetaQuestTouchPlusControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Plus Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestplus
@@ -1218,7 +1218,7 @@ MonoBehaviour:
     m_List: 00000000i
   m_depthSubmissionMode: 0
   m_spacewarpMotionVectorTextureFormat: 0
-  m_optimizeBufferDiscards: 0
+  m_optimizeBufferDiscards: 1
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
@@ -1617,7 +1617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f647cc0545697264a9878224faada6d5, type: 3}
   m_Name: MetaQuestFeature Android
   m_EditorClassIdentifier: Unity.XR.OpenXR.Features.MetaQuestSupport::UnityEngine.XR.OpenXR.Features.MetaQuestSupport.MetaQuestFeature
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Support
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.metaquest
