@@ -15,6 +15,8 @@ public class DialCajaFuerte : MonoBehaviour
     public bool EstaAgarrado => agarrable != null && agarrable.GrabPoints.Count > 0;
 
     private float anguloInicial;
+    private AudioSource sonidoDial;
+    private bool sonidoListo;
 
     private void Reset()
     {
@@ -35,7 +37,9 @@ public class DialCajaFuerte : MonoBehaviour
         }
 
         anguloInicial = rueda.localEulerAngles.z;
+        sonidoDial = GetComponentInParent<AudioSource>();
         ActualizarCifra();
+        sonidoListo = true;
     }
 
     private void Update()
@@ -47,7 +51,12 @@ public class DialCajaFuerte : MonoBehaviour
     {
         float giro = Mathf.DeltaAngle(anguloInicial, rueda.localEulerAngles.z);
         int pasos = Mathf.RoundToInt(giro / 36f) * (sentidoInverso ? -1 : 1);
+        int cifraAnterior = CifraActual;
         CifraActual = ((cifraInicial + pasos) % 10 + 10) % 10;
+        if (sonidoListo && CifraActual != cifraAnterior && sonidoDial != null && sonidoDial.clip != null)
+        {
+            sonidoDial.PlayOneShot(sonidoDial.clip);
+        }
         cifraVisible.text = CifraActual.ToString();
     }
 }

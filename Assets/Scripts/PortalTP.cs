@@ -9,6 +9,11 @@ public class PortalTeleport : MonoBehaviour
     [Header("Destino")]
     [SerializeField] private Transform destination;
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource musicaInterior;
+    [SerializeField] private AudioSource pajarosJardin;
+    [SerializeField] private AudioSource aguaJardin;
+
     private bool teleported = false;
 
     private void OnTriggerEnter(Collider other)
@@ -30,6 +35,10 @@ public class PortalTeleport : MonoBehaviour
     private void TeleportPlayer()
     {
         teleported = true;
+
+        if (musicaInterior != null) musicaInterior.Stop();
+        if (pajarosJardin != null) pajarosJardin.Play();
+        if (aguaJardin != null) aguaJardin.Play();
 
         // Orientar al jugador hacia la direcci�n del destino.
         Vector3 headForward = playerHead.forward;

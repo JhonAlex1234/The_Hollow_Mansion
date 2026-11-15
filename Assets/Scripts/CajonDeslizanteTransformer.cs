@@ -6,6 +6,9 @@ public class CajonDeslizanteTransformer : MonoBehaviour, ITransformer
 {
     [SerializeField, Min(0.05f)] private float recorridoMaximo = 0.32f;
 
+    private AudioSource sonidoCajon;
+    private bool sonidoIniciado;
+
     private IGrabbable agarrable;
     private Transform objetivo;
     private Vector3 posicionCerrada;
@@ -28,6 +31,7 @@ public class CajonDeslizanteTransformer : MonoBehaviour, ITransformer
         objetivo = grabbable.Transform;
         posicionCerrada = objetivo.localPosition;
         rotacionCerrada = objetivo.localRotation;
+        sonidoCajon = GetComponent<AudioSource>();
     }
 
     public void BeginTransform()
@@ -35,6 +39,7 @@ public class CajonDeslizanteTransformer : MonoBehaviour, ITransformer
         if (agarrable.GrabPoints.Count == 0) return;
         manoAlEmpezar = PosicionManoLocal().z;
         aperturaAlEmpezar = posicionCerrada.z - objetivo.localPosition.z;
+        sonidoIniciado = false;
     }
 
     public void UpdateTransform()
@@ -46,6 +51,18 @@ public class CajonDeslizanteTransformer : MonoBehaviour, ITransformer
         float apertura = Mathf.Clamp(aperturaAlEmpezar + desplazamientoMano, 0f, recorridoMaximo);
         objetivo.localPosition = posicionCerrada + Vector3.back * apertura;
         objetivo.localRotation = rotacionCerrada;
+        if (!sonidoIniciado &&
+            sonidoCajon != null &&
+            Mathf.Abs(apertura - aperturaAlEmpezar) >= 0.01f)
+        {
+           sonidoCajon.Play();
+          sonidoIniciado = true;
+        }
+        if (sonidoCajon != null &&
+            (apertura >= recorridoMaximo - 0.005f || apertura <= 0.005f))
+        {
+            sonidoCajon.Stop();
+        }
     }
 
     public void EndTransform() { }
