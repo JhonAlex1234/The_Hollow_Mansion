@@ -42,6 +42,8 @@ public class KeyTurnController : MonoBehaviour
     private float turnProgress = 0f;
     private float progressWhenGrabbed = 0f;
 
+    private bool sonidoGiroReproducido;
+
 
     // =========================================================
     // SOCKET EVENTS
@@ -107,6 +109,9 @@ public class KeyTurnController : MonoBehaviour
         // A partir de ahora KeyTurnController controla la pose.
         socket.socketActive = false;
 
+        if (doorController != null)
+            doorController.ReproducirInsertarLlave();
+
 
     }
 
@@ -126,6 +131,7 @@ public class KeyTurnController : MonoBehaviour
         if (grabbed && !wasGrabbed)
         {
             BeginTurn();
+
         }
 
         // Acabamos de soltar la llave.
@@ -191,6 +197,8 @@ public class KeyTurnController : MonoBehaviour
         // si soltamos y volvemos a agarrar.
         progressWhenGrabbed = turnProgress;
 
+        sonidoGiroReproducido = false;
+
         turning = true;
     }
 
@@ -238,6 +246,15 @@ public class KeyTurnController : MonoBehaviour
         turnProgress = Mathf.Clamp01(
             progressWhenGrabbed + handProgress
         );
+
+        if (!sonidoGiroReproducido &&
+    turnProgress - progressWhenGrabbed > 0.03f)
+        {
+            if (doorController != null)
+                doorController.ReproducirGirarLlave();
+
+            sonidoGiroReproducido = true;
+        }
 
 
 

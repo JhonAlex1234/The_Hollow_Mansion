@@ -13,6 +13,11 @@ public class VRDoorController : MonoBehaviour
     [Header("Lock")]
     public bool isUnlocked = false;
 
+    [Header("Sonidos")]
+    public AudioClip sonidoInsertarLlave;
+    public AudioClip sonidoGirarLlave;
+    public AudioClip sonidoAbrirPuerta;
+
     private Transform grabbingHand;
     private bool isGrabbed;
 
@@ -22,12 +27,18 @@ public class VRDoorController : MonoBehaviour
 
     private Quaternion closedRotation;
 
+    private AudioSource fuenteAudio;
+
+    private bool sonidoAperturaReproducido;
+
     private void Awake()
     {
         if (doorPivot == null)
             doorPivot = transform;
 
         closedRotation = doorPivot.localRotation;
+
+        fuenteAudio = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -54,6 +65,17 @@ public class VRDoorController : MonoBehaviour
             );
         }
 
+        if (Mathf.Abs(currentAngle) > 3f && !sonidoAperturaReproducido)
+        {
+            if (fuenteAudio != null && sonidoAbrirPuerta != null)
+                fuenteAudio.PlayOneShot(sonidoAbrirPuerta);
+
+            sonidoAperturaReproducido = true;
+        }
+        else if (Mathf.Abs(currentAngle) < 1f)
+        {
+            sonidoAperturaReproducido = false;
+        }
         doorPivot.localRotation =
             closedRotation * Quaternion.Euler(0f, currentAngle, 0f);
     }
@@ -89,6 +111,18 @@ public class VRDoorController : MonoBehaviour
         grabbingHand = null;
     }
 
+
+    public void ReproducirInsertarLlave()
+    {
+        if (fuenteAudio != null && sonidoInsertarLlave != null)
+            fuenteAudio.PlayOneShot(sonidoInsertarLlave);
+    }
+
+    public void ReproducirGirarLlave()
+    {
+        if (fuenteAudio != null && sonidoGirarLlave != null)
+            fuenteAudio.PlayOneShot(sonidoGirarLlave);
+    }
     public void UnlockDoor()
     {
         isUnlocked = true;
