@@ -13,6 +13,7 @@ public class PortalTeleport : MonoBehaviour
     [SerializeField] private AudioSource musicaInterior;
     [SerializeField] private AudioSource pajarosJardin;
     [SerializeField] private AudioSource aguaJardin;
+    [SerializeField] private AudioClip sonidoTeletransporte;
 
     private bool teleported = false;
 
@@ -35,6 +36,10 @@ public class PortalTeleport : MonoBehaviour
     private void TeleportPlayer()
     {
         teleported = true;
+
+        AudioSource fuenteAudio = GetComponent<AudioSource>();
+        if (fuenteAudio != null && sonidoTeletransporte != null)
+            fuenteAudio.PlayOneShot(sonidoTeletransporte);
 
         if (musicaInterior != null) musicaInterior.Stop();
         if (pajarosJardin != null) pajarosJardin.Play();

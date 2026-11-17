@@ -10,11 +10,15 @@ public class EspejoRevelador : MonoBehaviour
     [SerializeField] private TMP_Text mensajeReverso;
     [SerializeField, Min(0.1f)] private float distanciaMaxima = 1.5f;
     [SerializeField] private bool conservarRevelado;
+    [SerializeField] private AudioClip sonidoRevelacion;
+    private AudioSource fuenteAudio;
+    private bool mensajeVisibleAnterior;
 
     private bool descubierto;
 
     private void Awake()
     {
+        fuenteAudio = GetComponent<AudioSource>();
         if (superficie == null) superficie = GetComponent<Collider>();
         if (linternaEspecial == null || superficie == null || mensaje == null)
         {
@@ -36,8 +40,21 @@ public class EspejoRevelador : MonoBehaviour
     private void Update()
     {
         bool iluminado = HazAlcanzaEspejo();
-        if (iluminado) descubierto = true;
-        MostrarMensajes(iluminado || (conservarRevelado && descubierto));
+
+        if (iluminado)
+            descubierto = true;
+
+        bool visible = iluminado || (conservarRevelado && descubierto);
+
+        if (visible && !mensajeVisibleAnterior &&
+            fuenteAudio != null && sonidoRevelacion != null &&
+            !fuenteAudio.isPlaying)
+        {
+            fuenteAudio.PlayOneShot(sonidoRevelacion);
+        }
+
+        mensajeVisibleAnterior = visible;
+        MostrarMensajes(visible);
     }
 
     private bool HazAlcanzaEspejo()
