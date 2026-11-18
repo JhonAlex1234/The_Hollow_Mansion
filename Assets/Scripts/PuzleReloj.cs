@@ -3,6 +3,9 @@ using UnityEngine.Events;
 
 public class PuzleReloj : MonoBehaviour
 {
+    [Header("Sonido de manecillas")]
+    [SerializeField] private AudioClip sonidoManecilla;
+
     [Header("Manecillas (los ejes, no las formas)")]
     [SerializeField] private Transform ejeHoras;
     [SerializeField] private Transform ejeMinutos;
@@ -26,6 +29,10 @@ public class PuzleReloj : MonoBehaviour
 
     public bool Resuelto { get; private set; }
     private float tiempoCorrecto;
+    private float ultimoAnguloHoras;
+    private float ultimoAnguloMinutos;
+    private float gradosAcumulados;
+    private float siguienteClic;
 
     private void Start()
     {
@@ -33,11 +40,17 @@ public class PuzleReloj : MonoBehaviour
         {
             Debug.LogError("PuzleReloj: asigna dos ejes distintos para horas y minutos.", this);
             enabled = false;
+            return;
         }
+
+        ultimoAnguloHoras = AnguloManecilla(ejeHoras);
+        ultimoAnguloMinutos = AnguloManecilla(ejeMinutos);
     }
 
     private void Update()
     {
+        ActualizarSonidoManecillas();
+
         if (Resuelto)
             return;
 
@@ -59,20 +72,40 @@ public class PuzleReloj : MonoBehaviour
 
     private bool Coincide(Transform eje, float objetivo, float offset)
     {
-        Vector3 direccion = transform.InverseTransformDirection(eje.up);
-
-        float angulo = Mathf.Atan2(
-            direccion.x,
-            direccion.y
-        ) * Mathf.Rad2Deg;
-
-        float anguloCorregido = angulo + offset;
+        float anguloCorregido = AnguloManecilla(eje) + offset;
 
         float diferencia = Mathf.Abs(
             Mathf.DeltaAngle(anguloCorregido, objetivo)
         );
 
         return diferencia <= toleranciaGrados;
+    }
+
+    private float AnguloManecilla(Transform eje)
+    {
+        Vector3 direccion = transform.InverseTransformDirection(eje.up);
+        return Mathf.Atan2(direccion.x, direccion.y) * Mathf.Rad2Deg;
+    }
+
+    private void ActualizarSonidoManecillas()
+    {
+        float horas = AnguloManecilla(ejeHoras);
+        float minutos = AnguloManecilla(ejeMinutos);
+        float cambioHoras = Mathf.Abs(Mathf.DeltaAngle(ultimoAnguloHoras, horas));
+        float cambioMinutos = Mathf.Abs(Mathf.DeltaAngle(ultimoAnguloMinutos, minutos));
+        ultimoAnguloHoras = horas;
+        ultimoAnguloMinutos = minutos;
+
+        // Observa el giro existente; no modifica la posición de las manecillas.
+        if (cambioHoras < 0.25f) cambioHoras = 0f;
+        if (cambioMinutos < 0.25f) cambioMinutos = 0f;
+        gradosAcumulados += cambioHoras + cambioMinutos;
+        if (gradosAcumulados < 6f || Time.time < siguienteClic) return;
+
+        gradosAcumulados = 0f;
+        siguienteClic = Time.time + 0.08f;
+        if (sonidoManecilla != null)
+            AudioSource.PlayClipAtPoint(sonidoManecilla, transform.position, 0.65f);
     }
 
     public void ReiniciarPuzle()

@@ -5597,6 +5597,8 @@ MonoBehaviour:
   puerta: {fileID: 468386239}
   anguloApertura: 100
   duracion: 1
+  sonidoApertura: {fileID: 91428311}
+  clipApertura: {fileID: 8300000, guid: e691dde3c46087b4394659cd446488ea, type: 3}
 --- !u!1 &483860842
 GameObject:
   m_ObjectHideFlags: 0
@@ -7530,18 +7532,6 @@ MonoBehaviour:
       - m_Target: {fileID: 468386240}
         m_TargetAssemblyTypeName: PuertaCajaFuerte, Assembly-CSharp
         m_MethodName: Abrir
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
-        m_MethodName: Play
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9918,6 +9908,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0b4e4175ea119409eed8b7f6f98edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzleReloj
+  sonidoManecilla: {fileID: 8300000, guid: 973e1d78dd028a148820a215df130e18, type: 3}
   ejeHoras: {fileID: 175387151}
   ejeMinutos: {fileID: 114197463}
   horaObjetivo: 7

@@ -11,6 +11,7 @@ namespace MiniGolf
         public Vector3 looseHeadOffset = new Vector3(0.55f, 0.025f, 0f);
         public Transform headSpawn;
         public Transform shaftSpawn;
+        [SerializeField] private AudioClip sonidoEncaje;
 
         private void Start()
         {
@@ -109,6 +110,7 @@ namespace MiniGolf
             assembly.looseHead = piece;
             assembly.putter = putter;
             assembly.snapDistance = snapDistance;
+            assembly.sonidoEncaje = sonidoEncaje;
             putter.head = null;
             putter.requiresAssembly = true;
             putter.assembly = assembly;

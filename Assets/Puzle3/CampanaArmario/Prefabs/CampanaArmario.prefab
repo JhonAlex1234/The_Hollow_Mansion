@@ -1895,6 +1895,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ccdad18bf9c3554fb20adce65123ced, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IRV.CampanaArmario.CampanaAbreArmario
+  sonidoPuerta: {fileID: 8300000, guid: 8d514195727530c41b09200eef156706, type: 3}
+  volumenPuerta: 1
   centroCampana: {fileID: 1547306420451372436}
   puntaBadajo: {fileID: 6485327351690455679}
   agarreBadajo: {fileID: 5580730159807496399}

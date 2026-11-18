@@ -1645,5 +1645,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b661e876023f4683ba312877167a6549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGolf.PutterAssemblyBootstrap
+  sonidoEncaje: {fileID: 8300000, guid: 300232572f6b23c479ef15a2c0beb968, type: 3}
   snapDistance: 0.12
   looseHeadOffset: {x: 0.55, y: 0.025, z: 0}

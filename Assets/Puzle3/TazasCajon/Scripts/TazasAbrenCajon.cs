@@ -13,10 +13,13 @@ namespace IRV.TazasCajon
         [SerializeField, Range(0f, 90f)] private float inclinacionMaxima = 35f;
         [SerializeField, Min(0.05f)] private float recorridoCajon = 0.34f;
         [SerializeField, Min(0.05f)] private float velocidadCajon = 0.38f;
+        [SerializeField] private AudioClip sonidoCajon;
 
         private Rigidbody cuerpoTaza;
         private Vector3 cajonCerrado;
         private bool resuelto;
+        private float inicioApertura;
+        private float duracionApertura;
 
         public bool Resuelto => resuelto;
         public float Apertura => !cajon ? 0f : cajonCerrado.z - cajon.localPosition.z;
@@ -47,7 +50,8 @@ namespace IRV.TazasCajon
                 return;
             }
             Vector3 abierto = cajonCerrado + Vector3.back * recorridoCajon;
-            cajon.localPosition = Vector3.MoveTowards(cajon.localPosition, abierto, velocidadCajon * Time.deltaTime);
+            float progreso = Mathf.Clamp01((Time.unscaledTime - inicioApertura) / duracionApertura);
+            cajon.localPosition = Vector3.Lerp(cajonCerrado, abierto, progreso);
         }
 
         private bool EstaEnSuSitio()
@@ -62,12 +66,18 @@ namespace IRV.TazasCajon
         private void Resolver()
         {
             resuelto = true;
+            inicioApertura = Time.unscaledTime;
+            duracionApertura = Mathf.Max(0.05f, sonidoCajon != null
+                ? sonidoCajon.length
+                : recorridoCajon / velocidadCajon);
             cuerpoTaza.linearVelocity = Vector3.zero;
             cuerpoTaza.angularVelocity = Vector3.zero;
             cuerpoTaza.isKinematic = true;
             cuerpoTaza.useGravity = false;
             tazaFaltante.SetPositionAndRotation(lugarCorrecto.position, lugarCorrecto.rotation);
             agarre.enabled = false;
+            if (sonidoCajon != null)
+                AudioSource.PlayClipAtPoint(sonidoCajon, cajon.position, 0.8f);
             Debug.Log("TAZAS_CAJON_RESUELTO: taza colocada; el cajón se abre.", this);
         }
 

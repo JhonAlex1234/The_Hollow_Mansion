@@ -10,6 +10,7 @@ namespace MiniGolf
         public PutterHeadPiece looseHead;
         public GolfPutter putter;
         [Min(0.03f)] public float snapDistance = 0.12f;
+        public AudioClip sonidoEncaje;
 
         public bool IsAssembled { get; private set; }
 
@@ -28,6 +29,8 @@ namespace MiniGolf
             putter.head = looseHead.transform;
             putter.assembly = this;
             IsAssembled = true;
+            if (sonidoEncaje != null)
+                AudioSource.PlayClipAtPoint(sonidoEncaje, socket.position, 0.75f);
             Debug.Log("MINIGOLF_PUTTER_ASSEMBLED: cabeza acoplada; ya se puede golpear.", this);
             return true;
         }

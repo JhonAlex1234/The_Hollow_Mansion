@@ -1511,6 +1511,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31e710ed70370bc488559c3623fa1b3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IRV.Fuente.FuenteOrnamentalControl
+  sonidoVaciado: {fileID: 8300000, guid: 3b7cc43743556dd4ea922aa3af4b4684, type: 3}
+  volumenVaciado: 1
   grifo: {fileID: 223554540736566182}
   agua: {fileID: 3849156689530187808}
   bolaOculta: {fileID: 3216391434361853731}

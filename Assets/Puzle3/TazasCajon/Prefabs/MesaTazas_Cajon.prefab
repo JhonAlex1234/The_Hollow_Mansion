@@ -60,6 +60,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d47820af7d0b844b8261ea5d46df584, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IRV.TazasCajon.TazasAbrenCajon
+  sonidoCajon: {fileID: 8300000, guid: 6f30c5a8ae7f01d47a34c1174ce60a2a, type: 3}
   tazaFaltante: {fileID: 3598323510061749330}
   agarre: {fileID: 1387760168004978787}
   lugarCorrecto: {fileID: 9130236523137256773}

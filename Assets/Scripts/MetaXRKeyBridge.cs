@@ -14,6 +14,8 @@ public class MetaXRKeyBridge : MonoBehaviour
     [SerializeField] private Rigidbody keyRigidbody;
 
     private bool wasGrabbed;
+    private bool hasBeenGrabbed;
+    private RigidbodyConstraints originalConstraints;
     private bool inserted;
     private bool locked;
 
@@ -37,6 +39,16 @@ public class MetaXRKeyBridge : MonoBehaviour
 
         if (keyRigidbody == null)
             keyRigidbody = GetComponent<Rigidbody>();
+
+        // Mantiene la llave en su sitio sin convertirla en kinematic: los sistemas
+        // de agarre pueden escribir velocidades en este Rigidbody.
+        if (keyRigidbody != null)
+        {
+            originalConstraints = keyRigidbody.constraints;
+            keyRigidbody.isKinematic = false;
+            keyRigidbody.useGravity = false;
+            keyRigidbody.constraints = RigidbodyConstraints.FreezeAll;
+        }
     }
 
 
@@ -52,6 +64,27 @@ public class MetaXRKeyBridge : MonoBehaviour
         if (locked) return;
 
         bool isGrabbed = IsGrabbed;
+        bool isXRGrabbed = xrGrab != null && xrGrab.isSelected;
+
+        if (!hasBeenGrabbed)
+        {
+            if (!isGrabbed && !isXRGrabbed)
+                return;
+
+            hasBeenGrabbed = true;
+            if (keyRigidbody != null)
+            {
+                keyRigidbody.constraints = originalConstraints;
+                keyRigidbody.isKinematic = false;
+                keyRigidbody.useGravity = false;
+            }
+        }
+
+        if (hasBeenGrabbed && !inserted && !isGrabbed && !isXRGrabbed && keyRigidbody != null)
+        {
+            keyRigidbody.isKinematic = false;
+            keyRigidbody.useGravity = true;
+        }
 
         if (isGrabbed == wasGrabbed)
             return;
@@ -84,6 +117,12 @@ public class MetaXRKeyBridge : MonoBehaviour
 
         if (isGrabbed)
         {
+            if (keyRigidbody != null)
+            {
+                keyRigidbody.isKinematic = false;
+                keyRigidbody.useGravity = false;
+            }
+
             // Mientras Meta la está agarrando,
             // evitamos que XR intente agarrarla también.
             if (xrGrab != null)
@@ -114,8 +153,9 @@ public class MetaXRKeyBridge : MonoBehaviour
 
         if (!IsGrabbed && keyRigidbody != null)
         {
+            keyRigidbody.constraints = hasBeenGrabbed ? originalConstraints : RigidbodyConstraints.FreezeAll;
             keyRigidbody.isKinematic = false;
-            keyRigidbody.useGravity = true;
+            keyRigidbody.useGravity = hasBeenGrabbed;
         }
     }
 

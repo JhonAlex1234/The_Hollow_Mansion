@@ -7,6 +7,8 @@ public class PuertaCajaFuerte : MonoBehaviour
     [SerializeField] private Transform puerta;
     [SerializeField] private float anguloApertura = 100f;
     [SerializeField, Min(0.01f)] private float duracion = 1f;
+    [SerializeField] private AudioSource sonidoApertura;
+    [SerializeField] private AudioClip clipApertura;
 
     private Quaternion rotacionCerrada;
     private Coroutine apertura;
@@ -15,11 +17,38 @@ public class PuertaCajaFuerte : MonoBehaviour
     {
         if (puerta == null) puerta = transform;
         rotacionCerrada = puerta.localRotation;
+
+        if (sonidoApertura == null)
+        {
+            PuzleCajaFuerte caja = GetComponentInParent<PuzleCajaFuerte>();
+            if (caja != null)
+            {
+                foreach (AudioSource fuente in caja.GetComponentsInChildren<AudioSource>(true))
+                {
+                    if (fuente.gameObject.name != "Sonido_Apertura_Caja") continue;
+                    sonidoApertura = fuente;
+                    break;
+                }
+            }
+        }
     }
 
     public void Abrir()
     {
         if (apertura != null) return;
+
+        AudioClip clip = clipApertura != null ? clipApertura : sonidoApertura != null ? sonidoApertura.clip : null;
+        if (sonidoApertura != null && clip != null)
+        {
+            sonidoApertura.spatialBlend = 0f;
+            sonidoApertura.volume = 1f;
+            sonidoApertura.PlayOneShot(clip);
+        }
+        else
+        {
+            Debug.LogWarning("PuertaCajaFuerte: falta el sonido de apertura.", this);
+        }
+
         apertura = StartCoroutine(AnimarApertura());
     }
 

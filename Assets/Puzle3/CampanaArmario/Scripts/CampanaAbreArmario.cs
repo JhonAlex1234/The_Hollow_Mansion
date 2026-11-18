@@ -12,9 +12,12 @@ namespace IRV.CampanaArmario
         [SerializeField, Min(0.05f)] private float distanciaDeToque = 0.18f;
         [SerializeField, Range(30f, 160f)] private float anguloDeApertura = 105f;
         [SerializeField, Min(10f)] private float velocidadDeApertura = 95f;
+        [SerializeField] private AudioClip sonidoPuerta;
+        [SerializeField, Range(0f, 1f)] private float volumenPuerta = 1f;
 
         private Quaternion rotacionCerrada;
         private AudioSource sonido;
+        private AudioSource audioPuerta;
         private bool resuelto;
         private bool puntaEstabaFuera;
 
@@ -31,6 +34,14 @@ namespace IRV.CampanaArmario
             }
             rotacionCerrada = puerta.localRotation;
             sonido = centroCampana.GetComponent<AudioSource>();
+            if (sonidoPuerta != null)
+            {
+                audioPuerta = puerta.gameObject.AddComponent<AudioSource>();
+                audioPuerta.playOnAwake = false;
+                // La campana se acciona lejos de la puerta: evita que la distancia oculte su apertura.
+                audioPuerta.spatialBlend = 0f;
+                audioPuerta.volume = volumenPuerta;
+            }
             puntaEstabaFuera = true;
         }
 
@@ -56,6 +67,7 @@ namespace IRV.CampanaArmario
         {
             resuelto = true;
             if (sonido) sonido.PlayOneShot(CrearSonidoCampana());
+            if (audioPuerta != null) audioPuerta.PlayOneShot(sonidoPuerta);
             Debug.Log("CAMPANA_ARMARIO_RESUELTO: el badajo ha tocado la campana; se abre el armario.", this);
         }
 

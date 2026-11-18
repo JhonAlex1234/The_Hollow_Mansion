@@ -12,6 +12,8 @@ namespace IRV.Fuente
         [SerializeField] private GolfBall bolaDelMinigolf;
         [SerializeField, Range(15f, 150f)] private float anguloParaAbrir = 65f;
         [SerializeField, Min(0.1f)] private float duracionVaciado = 2.5f;
+        [SerializeField] private AudioClip sonidoVaciado;
+        [SerializeField, Range(0f, 1f)] private float volumenVaciado = 1f;
 
         private float anguloInicial;
         private Vector3 posicionInicialAgua;
@@ -19,6 +21,7 @@ namespace IRV.Fuente
         private float progreso;
         private bool vaciando;
         private GameObject bolaEnUso;
+        private AudioSource audioVaciado;
 
         public bool Vaciada { get; private set; }
         public GameObject BolaEnUso => bolaEnUso;
@@ -40,6 +43,16 @@ namespace IRV.Fuente
             bolaEnUso = bolaDelMinigolf ? bolaDelMinigolf.gameObject : bolaOculta;
             if (bolaDelMinigolf) PosicionarBolaDelMinigolf();
             bolaEnUso.SetActive(false);
+            if (sonidoVaciado != null)
+            {
+                audioVaciado = gameObject.AddComponent<AudioSource>();
+                audioVaciado.playOnAwake = false;
+                audioVaciado.spatialBlend = 1f;
+                audioVaciado.minDistance = 4f;
+                audioVaciado.maxDistance = 18f;
+                audioVaciado.clip = sonidoVaciado;
+                audioVaciado.volume = volumenVaciado;
+            }
         }
 
         private void Update()
@@ -49,17 +62,20 @@ namespace IRV.Fuente
             if (!vaciando)
             {
                 float giro = Mathf.Abs(Mathf.DeltaAngle(anguloInicial, grifo.localEulerAngles.z));
-                if (giro >= anguloParaAbrir) vaciando = true;
+                if (giro >= anguloParaAbrir) IniciarVaciado();
                 return;
             }
 
             progreso = Mathf.Clamp01(progreso + Time.deltaTime / duracionVaciado);
+            if (audioVaciado != null)
+                audioVaciado.volume = volumenVaciado * Mathf.Clamp01((1f - progreso) / 0.25f);
             // El cilindro de agua se encoge hacia su fondo, sin atravesar el recipiente.
             agua.localScale = new Vector3(escalaInicialAgua.x,
                 escalaInicialAgua.y * (1f - progreso), escalaInicialAgua.z);
             agua.localPosition = posicionInicialAgua - Vector3.up * escalaInicialAgua.y * progreso;
 
             if (progreso < 1f) return;
+            if (audioVaciado != null) audioVaciado.Stop();
             agua.gameObject.SetActive(false);
             if (bolaDelMinigolf) PosicionarBolaDelMinigolf();
             bolaEnUso.SetActive(true);
@@ -70,7 +86,14 @@ namespace IRV.Fuente
         [ContextMenu("Abrir grifo para prueba")]
         public void AbrirGrifoParaPrueba()
         {
-            if (enabled && !Vaciada) vaciando = true;
+            if (enabled && !Vaciada) IniciarVaciado();
+        }
+
+        private void IniciarVaciado()
+        {
+            if (vaciando) return;
+            vaciando = true;
+            if (audioVaciado != null) audioVaciado.Play();
         }
 
         private void PosicionarBolaDelMinigolf()
