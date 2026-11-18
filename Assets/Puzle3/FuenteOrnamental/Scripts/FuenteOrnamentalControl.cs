@@ -10,6 +10,7 @@ namespace IRV.Fuente
         [SerializeField] private Transform agua;
         [SerializeField] private GameObject bolaOculta;
         [SerializeField] private GolfBall bolaDelMinigolf;
+        [SerializeField] private Vector3 posicionBolaLocal = new Vector3(0.24f, 0.64f, -0.10f);
         [SerializeField, Range(15f, 150f)] private float anguloParaAbrir = 65f;
         [SerializeField, Min(0.1f)] private float duracionVaciado = 2.5f;
         [SerializeField] private AudioClip sonidoVaciado;
@@ -109,7 +110,7 @@ namespace IRV.Fuente
                 Mathf.Abs(bolaDelMinigolf.transform.lossyScale.x),
                 Mathf.Abs(bolaDelMinigolf.transform.lossyScale.y),
                 Mathf.Abs(bolaDelMinigolf.transform.lossyScale.z));
-            Vector3 centroFondo = transform.TransformPoint(new Vector3(0.24f, 0.64f, -0.10f));
+            Vector3 centroFondo = transform.TransformPoint(posicionBolaLocal);
             Vector3 destino = centroFondo + transform.up * (radio + 0.002f);
             Rigidbody cuerpo = bolaDelMinigolf.GetComponent<Rigidbody>();
             if (cuerpo)

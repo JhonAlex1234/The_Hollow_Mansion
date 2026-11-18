@@ -52,7 +52,7 @@ public static class CrearFuenteOrnamental
         Transform agua = control ? control.transform.Find("Agua que se vacía") : null;
         Transform bola = control && control.BolaEnUso ? control.BolaEnUso.transform : null;
         float alturaSobreFondo = bola ? Vector3.Dot(bola.position -
-            control.transform.TransformPoint(new Vector3(0f, 0.64f, 0f)), control.transform.up) : -1f;
+            control.transform.TransformPoint(new SerializedObject(control).FindProperty("posicionBolaLocal").vector3Value), control.transform.up) : -1f;
         if (control && control.Vaciada && agua && !agua.gameObject.activeSelf &&
             bola && bola.gameObject.activeSelf && alturaSobreFondo >= 0.01f &&
             !control.transform.Find("Bola_de_golf_oculta").gameObject.activeSelf ==
