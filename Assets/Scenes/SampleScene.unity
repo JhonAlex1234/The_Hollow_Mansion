@@ -12343,7 +12343,7 @@ MonoBehaviour:
   musicaInterior: {fileID: 196508722}
   pajarosJardin: {fileID: 99125379}
   aguaJardin: {fileID: 551996282}
-  sonidoTeletransporte: {fileID: 8300000, guid: cd4ef487aba3e644eab86d79229e2a4d, type: 3}
+  sonidoTeletransporte: {fileID: 8300000, guid: d88e3815205eaa241ab3a97d51078dc2, type: 3}
 --- !u!82 &1105722926
 AudioSource:
   m_ObjectHideFlags: 0
