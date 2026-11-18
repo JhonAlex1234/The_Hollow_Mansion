@@ -9908,7 +9908,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0b4e4175ea119409eed8b7f6f98edb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzleReloj
-  sonidoManecilla: {fileID: 8300000, guid: 973e1d78dd028a148820a215df130e18, type: 3}
+  sonidoManecilla: {fileID: 8300000, guid: 9e514bafa4fd7734dbf2e5bccf075541, type: 3}
   ejeHoras: {fileID: 175387151}
   ejeMinutos: {fileID: 114197463}
   horaObjetivo: 7
