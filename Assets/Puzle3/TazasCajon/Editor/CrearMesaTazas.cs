@@ -185,7 +185,8 @@ public static class CrearMesaTazas
         TazasAbrenCajon puzle = UnityEngine.Object.FindFirstObjectByType<TazasAbrenCajon>();
         if (!puzle) throw new InvalidOperationException("No se encontró el puzle de las tazas.");
         puzle.SendMessage("ResolverParaPrueba");
-        finPrueba = EditorApplication.timeSinceStartup + 2.0;
+        // El cajon tarda lo mismo que el efecto de sonido, que puede superar dos segundos.
+        finPrueba = EditorApplication.timeSinceStartup + 8.0;
         EditorApplication.update -= ComprobarEnPlay;
         EditorApplication.update += ComprobarEnPlay;
     }
