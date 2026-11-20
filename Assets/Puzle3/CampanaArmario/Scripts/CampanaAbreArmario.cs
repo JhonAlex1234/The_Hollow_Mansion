@@ -2,20 +2,32 @@ using UnityEngine;
 
 namespace IRV.CampanaArmario
 {
-    /// <summary>Abre la puerta al tocar la campana con el badajo mientras se sostiene.</summary>
+    /// <summary>
+    /// Al tocar la campana con el badajo agarrado, abre simultaneamente
+    /// las dos puertas superiores del armario.
+    /// </summary>
     public sealed class CampanaAbreArmario : MonoBehaviour
     {
+        [Header("Deteccion de la campana")]
         [SerializeField] private Transform centroCampana;
         [SerializeField] private Transform puntaBadajo;
         [SerializeField] private BadajoAgarrableQuest agarreBadajo;
-        [SerializeField] private Transform puerta;
         [SerializeField, Min(0.05f)] private float distanciaDeToque = 0.18f;
+
+        [Header("Puertas superiores")]
+        // Conserva el nombre 'puerta' para no perder la referencia que ya tenias.
+        [SerializeField] private Transform puerta;
+        [SerializeField] private Transform puertaDerecha;
         [SerializeField, Range(30f, 160f)] private float anguloDeApertura = 105f;
+        [SerializeField, Range(-160f, 160f)] private float anguloPuertaDerecha = -105f;
         [SerializeField, Min(10f)] private float velocidadDeApertura = 95f;
+
+        [Header("Sonido")]
         [SerializeField] private AudioClip sonidoPuerta;
         [SerializeField, Range(0f, 1f)] private float volumenPuerta = 1f;
 
         private Quaternion rotacionCerrada;
+        private Quaternion rotacionCerradaDerecha;
         private AudioSource sonido;
         private AudioSource audioPuerta;
         private bool resuelto;
@@ -26,19 +38,27 @@ namespace IRV.CampanaArmario
 
         private void Awake()
         {
-            if (!centroCampana || !puntaBadajo || !agarreBadajo || !puerta)
+            if (!centroCampana || !puntaBadajo || !agarreBadajo || !puerta || !puertaDerecha)
             {
-                Debug.LogError("CAMPANA: faltan referencias de la campana, el badajo o la puerta.", this);
+                Debug.LogError("CAMPANA: asigna la campana, el badajo y AMBAS puertas superiores.", this);
                 enabled = false;
                 return;
             }
+            if (puerta == puertaDerecha)
+            {
+                Debug.LogError("CAMPANA: las dos referencias de puerta apuntan al mismo objeto.", this);
+                enabled = false;
+                return;
+            }
+
             rotacionCerrada = puerta.localRotation;
+            rotacionCerradaDerecha = puertaDerecha.localRotation;
             sonido = centroCampana.GetComponent<AudioSource>();
             if (sonidoPuerta != null)
             {
                 audioPuerta = puerta.gameObject.AddComponent<AudioSource>();
                 audioPuerta.playOnAwake = false;
-                // La campana se acciona lejos de la puerta: evita que la distancia oculte su apertura.
+                // Como la campana puede estar lejos, mantenemos el sonido audible.
                 audioPuerta.spatialBlend = 0f;
                 audioPuerta.volume = volumenPuerta;
             }
@@ -58,9 +78,13 @@ namespace IRV.CampanaArmario
         private void Update()
         {
             if (!resuelto) return;
-            Quaternion abierta = rotacionCerrada * Quaternion.Euler(0f, anguloDeApertura, 0f);
-            puerta.localRotation = Quaternion.RotateTowards(puerta.localRotation, abierta,
-                velocidadDeApertura * Time.deltaTime);
+
+            float paso = velocidadDeApertura * Time.deltaTime;
+            Quaternion izquierdaAbierta = rotacionCerrada * Quaternion.Euler(0f, anguloDeApertura, 0f);
+            Quaternion derechaAbierta = rotacionCerradaDerecha * Quaternion.Euler(0f, anguloPuertaDerecha, 0f);
+
+            puerta.localRotation = Quaternion.RotateTowards(puerta.localRotation, izquierdaAbierta, paso);
+            puertaDerecha.localRotation = Quaternion.RotateTowards(puertaDerecha.localRotation, derechaAbierta, paso);
         }
 
         private void Resolver()
@@ -68,7 +92,7 @@ namespace IRV.CampanaArmario
             resuelto = true;
             if (sonido) sonido.PlayOneShot(CrearSonidoCampana());
             if (audioPuerta != null) audioPuerta.PlayOneShot(sonidoPuerta);
-            Debug.Log("CAMPANA_ARMARIO_RESUELTO: el badajo ha tocado la campana; se abre el armario.", this);
+            Debug.Log("CAMPANA_ARMARIO_RESUELTO: se abren las dos puertas superiores.", this);
         }
 
         [ContextMenu("Tocar campana (prueba en Play)")]
