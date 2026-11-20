@@ -1,3 +1,4 @@
+using Oculus.Interaction;
 using UnityEngine;
 
 namespace MiniGolf
@@ -13,21 +14,33 @@ namespace MiniGolf
         public bool Holed { get; private set; }
         public Vector3 TeePosition => tee ? tee.position : initialTeePosition;
         Rigidbody body;
+        Grabbable grabbable;
         Vector3 initialTeePosition;
         float lastHit = -1f;
+        bool shotEligible;
+        bool IsHeld => (directGrab && directGrab.IsHeld) ||
+                       (grabbable && grabbable.GrabPoints.Count > 0);
 
         void Awake()
         {
             body = GetComponent<Rigidbody>();
+            if (!directGrab) directGrab = GetComponent<ControllerPutterGrab>();
+            grabbable = GetComponent<Grabbable>();
             initialTeePosition = transform.position;
             UpdateScore();
+        }
+
+        void Update()
+        {
+            // Picking up the ball cancels the current shot, even if it was hit earlier.
+            if (!Holed && (IsHeld || body.isKinematic)) shotEligible = false;
         }
 
         void FixedUpdate()
         {
             if (resetIfFallen && transform.position.y < TeePosition.y - 1f) ResetBall();
             if (Holed) return;
-            if (directGrab && directGrab.IsHeld) return;
+            if (IsHeld) return;
             // Rolling resistance only on the green; allow gravity inside the cup.
             float heightFromTee = transform.position.y - TeePosition.y;
             if (heightFromTee > -0.008f && heightFromTee < 0.014f)
@@ -41,9 +54,10 @@ namespace MiniGolf
 
         public void Hit(Vector3 velocity)
         {
-            if (Holed || (directGrab && directGrab.IsHeld) ||
+            if (Holed || IsHeld ||
                 Time.time - lastHit < 0.2f || velocity.magnitude < 0.08f) return;
             lastHit = Time.time;
+            shotEligible = true;
             body.linearVelocity = Vector3.ClampMagnitude(Vector3.ProjectOnPlane(velocity, Vector3.up) * 1.3f, 4f);
             body.WakeUp();
             Strokes++;
@@ -52,8 +66,9 @@ namespace MiniGolf
 
         public void CompleteHole()
         {
-            if (Holed || (directGrab && directGrab.IsHeld)) return;
+            if (Holed || !shotEligible || Strokes == 0 || IsHeld || body.isKinematic) return;
             Holed = true;
+            shotEligible = false;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true;
@@ -64,6 +79,7 @@ namespace MiniGolf
         public void ResetBall()
         {
             if (!body) body = GetComponent<Rigidbody>();
+            shotEligible = false;
             if (directGrab) directGrab.ForceRelease();
             body.isKinematic = false;
             body.linearVelocity = Vector3.zero;
@@ -75,9 +91,22 @@ namespace MiniGolf
             UpdateScore();
         }
 
+        public void CancelShot()
+        {
+            shotEligible = false;
+        }
+
         void UpdateScore()
         {
-            if (scoreboard) scoreboard.text = "HOYO 1  /  PAR 2\nGolpes: " + Strokes +
+            if (!scoreboard) return;
+            GolfScoreboard woodenBoard = scoreboard.GetComponent<GolfScoreboard>();
+            if (woodenBoard)
+            {
+                woodenBoard.Display(Strokes, Holed);
+                return;
+            }
+
+            scoreboard.text = "HOYO 1  /  PAR 2\nGolpes: " + Strokes +
                 (Holed ? "\n¡Dentro! Pulsa A para repetir" : "\nGrip: agarrar putter  |  A: reiniciar");
         }
     }

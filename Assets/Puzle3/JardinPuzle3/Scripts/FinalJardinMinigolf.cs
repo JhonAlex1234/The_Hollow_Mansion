@@ -8,27 +8,26 @@ namespace IRV.JardinPuzle3
     public sealed class FinalJardinMinigolf : MonoBehaviour
     {
         [SerializeField] private GolfBall bola;
-        [SerializeField] private GameObject cartelFinal;
         [SerializeField] private UnityEvent alCompletar;
 
         public bool FinalActivado { get; private set; }
 
         private void Awake()
         {
-            if (!bola || !cartelFinal)
+            if (!bola)
             {
-                Debug.LogError("JARDIN: faltan la GolfBall o el cartel final.", this);
+                Debug.LogError("JARDIN: falta la GolfBall del minigolf.", this);
                 enabled = false;
                 return;
             }
-            cartelFinal.SetActive(false);
         }
 
         private void Update()
         {
             if (FinalActivado || !bola.Holed) return;
             FinalActivado = true;
-            cartelFinal.SetActive(true);
+            if (bola.scoreboard && bola.scoreboard.TryGetComponent<GolfScoreboard>(out var marcador))
+                marcador.CompleteExperience(bola.Strokes);
             alCompletar?.Invoke();
             Debug.Log("JARDIN_EXPERIENCIA_COMPLETADA: la bola del jardín entró en el hoyo.", this);
         }
