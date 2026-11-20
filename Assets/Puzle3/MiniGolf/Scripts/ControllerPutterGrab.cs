@@ -70,6 +70,7 @@ namespace MiniGolf
             Vector3 closest = grabCollider.ClosestPoint(anchor.position);
             if (Vector3.Distance(closest, anchor.position) > grabDistance) return;
 
+            if (golfBall) golfBall.CancelShot();
             heldAnchor = anchor;
             heldController = controller;
             if (controller == OVRInput.Controller.LTouch) leftOwner = this;

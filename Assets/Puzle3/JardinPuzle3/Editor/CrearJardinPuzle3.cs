@@ -38,7 +38,6 @@ public static class CrearJardinPuzle3
         Material hierba = Material("Hierba_jardin", new Color(0.19f, 0.40f, 0.18f));
         Material seto = Material("Seto_laberinto", new Color(0.10f, 0.31f, 0.15f));
         Material camino = Material("Piedra_camino", new Color(0.56f, 0.53f, 0.42f));
-        Material cartel = Material("Cartel_final", new Color(0.28f, 0.24f, 0.15f));
         ConstruirSuelo(jardin.transform, hierba);
         ConstruirCaminos(jardin.transform, camino);
         ConstruirLaberinto(jardin.transform, seto);
@@ -69,13 +68,10 @@ public static class CrearJardinPuzle3
         datosFuente.ApplyModifiedPropertiesWithoutUndo();
         PrefabUtility.RecordPrefabInstancePropertyModifications(fuente.GetComponent<FuenteOrnamentalControl>());
         AsegurarCabezaEnCajon(jardin);
-        GameObject cartelFinal = CrearCartelFinal(jardin.transform, cartel);
         FinalJardinMinigolf final = jardin.AddComponent<FinalJardinMinigolf>();
         var datosFinal = new SerializedObject(final);
         datosFinal.FindProperty("bola").objectReferenceValue = bola;
-        datosFinal.FindProperty("cartelFinal").objectReferenceValue = cartelFinal;
         datosFinal.ApplyModifiedPropertiesWithoutUndo();
-        cartelFinal.SetActive(false);
 
         GameObject guardado = PrefabUtility.SaveAsPrefabAssetAndConnect(jardin, Prefab,
             InteractionMode.AutomatedAction, out bool correcto);
@@ -351,25 +347,4 @@ public static class CrearJardinPuzle3
         }
     }
 
-    private static GameObject CrearCartelFinal(Transform jardin, Material madera)
-    {
-        GameObject raiz = new GameObject("Final_de_la_experiencia");
-        raiz.transform.SetParent(jardin, false);
-        raiz.transform.localPosition = new Vector3(5.8f, 1.85f, 8.7f);
-        Caja("Fondo_cartel", raiz.transform, Vector3.zero,
-            new Vector3(2.5f, 0.85f, 0.08f), madera, false);
-        GameObject textoObjeto = new GameObject("Mensaje_final");
-        textoObjeto.transform.SetParent(raiz.transform, false);
-        textoObjeto.transform.localPosition = new Vector3(0f, 0f, -0.052f);
-        TextMesh texto = textoObjeto.AddComponent<TextMesh>();
-        texto.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        texto.GetComponent<MeshRenderer>().sharedMaterial = texto.font.material;
-        texto.text = "¡Experiencia\ncompletada!";
-        texto.fontSize = 64;
-        texto.characterSize = 0.04f;
-        texto.anchor = TextAnchor.MiddleCenter;
-        texto.alignment = TextAlignment.Center;
-        texto.color = Color.white;
-        return raiz;
-    }
 }
