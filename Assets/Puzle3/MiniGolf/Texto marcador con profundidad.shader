@@ -44,6 +44,7 @@ Shader "MiniGolf/Texto marcador con profundidad"
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 half4 color : COLOR;
+                float2 localPosition : TEXCOORD1;
             };
 
             Varyings Vert(Attributes input)
@@ -52,13 +53,20 @@ Shader "MiniGolf/Texto marcador con profundidad"
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 output.uv = input.uv * _MainTex_ST.xy + _MainTex_ST.zw;
                 output.color = input.color;
+                output.localPosition = input.positionOS.xy;
                 return output;
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
                 half atlasAlpha = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv).a;
-                return half4(input.color.rgb * _Color.rgb,
+                float2 grainCell = floor(input.localPosition * 170.0);
+                half grain = frac(sin(dot(grainCell, float2(127.1, 311.7))) * 43758.5453);
+                half tarnish = smoothstep(0.72h, 0.96h, grain) * 0.19h;
+                half sheen = 0.82h + 0.18h * saturate(sin(input.localPosition.y * 32.0 +
+                    input.localPosition.x * 6.0) * 0.5 + 0.5);
+                half3 agedBrass = input.color.rgb * _Color.rgb * (sheen - tarnish);
+                return half4(agedBrass,
                              input.color.a * _Color.a * atlasAlpha);
             }
             ENDHLSL

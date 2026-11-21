@@ -1,5 +1,6 @@
 using Oculus.Interaction;
 using Oculus.Interaction.Surfaces;
+using IRV.CampanaArmario;
 using UnityEngine;
 
 namespace MiniGolf
@@ -12,6 +13,29 @@ namespace MiniGolf
         public Transform headSpawn;
         public Transform shaftSpawn;
         [SerializeField] private AudioClip sonidoEncaje;
+
+        private CampanaAbreArmario armarioVarilla;
+        private ControllerPutterGrab agarreVarilla;
+        private Grabbable grabbableVarilla;
+        private RayInteractable[] rayosVarilla;
+        private bool varillaAccesible;
+
+        private void Update()
+        {
+            if (!agarreVarilla || !shaftSpawn) return;
+            bool abierta = armarioVarilla && armarioVarilla.Resuelto && armarioVarilla.AnguloActual >= 60f;
+            if (abierta != varillaAccesible) EstablecerAccesoVarilla(abierta);
+        }
+
+        private void EstablecerAccesoVarilla(bool accesible)
+        {
+            varillaAccesible = accesible;
+            agarreVarilla.enabled = accesible;
+            if (grabbableVarilla) grabbableVarilla.enabled = accesible;
+            if (rayosVarilla != null)
+                foreach (RayInteractable rayo in rayosVarilla)
+                    if (rayo) rayo.enabled = accesible;
+        }
 
         private void Start()
         {
@@ -139,17 +163,25 @@ namespace MiniGolf
                 shaftBody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
                 shaftBody.interpolation = RigidbodyInterpolation.Interpolate;
             }
-            var shaftGrabbable = shaft.GetComponent<Oculus.Interaction.Grabbable>();
+            var shaftGrabbable = shaft.GetComponent<Grabbable>();
             if (shaftGrabbable) shaftGrabbable.MaxGrabPoints = 1;
             // The original shaft interactable did not respond reliably in Quest Link.
             // Controller input moves only this shaft; the loose head keeps Meta grabbing.
             foreach (var interactable in shaft.GetComponents<Oculus.Interaction.GrabInteractable>())
                 interactable.enabled = false;
-            foreach (var interactable in shaft.GetComponents<Oculus.Interaction.RayInteractable>()){
+            foreach (var interactable in shaft.GetComponents<RayInteractable>()){
                 interactable.enabled = true;
             }
             var directGrab = shaft.AddComponent<ControllerPutterGrab>();
             putter.directGrab = directGrab;
+            armarioVarilla = shaftSpawn ? shaftSpawn.GetComponentInParent<CampanaAbreArmario>() : null;
+            if (shaftSpawn && !armarioVarilla)
+                Debug.LogError("MINIGOLF: no se encontró el controlador de la puerta del armario de la varilla.", this);
+            agarreVarilla = directGrab;
+            grabbableVarilla = shaftGrabbable;
+            rayosVarilla = shaft.GetComponents<RayInteractable>();
+            EstablecerAccesoVarilla(!shaftSpawn ||
+                (armarioVarilla && armarioVarilla.Resuelto && armarioVarilla.AnguloActual >= 60f));
             if (putter.ball)
             {
                 putter.ball.directGrab = null;
