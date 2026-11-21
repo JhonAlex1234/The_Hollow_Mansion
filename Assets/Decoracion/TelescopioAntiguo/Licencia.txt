@@ -1,0 +1,7 @@
+Modelo: Brass Telescope
+Autor: Francesco Coldesina
+Fuente original: https://sketchfab.com/3d-models/7220b6283360440fbbf8ccff08e25a7f
+Descarga: https://renderlyst.site/models/brass-telescope
+Licencia: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Adaptaciones: convertido de GLB a FBX y ajustado de escala para Unity.

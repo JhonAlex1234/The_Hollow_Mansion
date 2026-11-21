@@ -9,10 +9,12 @@ namespace MiniGolf
         public Transform tee;
         public TextMesh scoreboard;
         public ControllerPutterGrab directGrab;
+        [SerializeField] AudioClip cupDropSound;
         public bool resetIfFallen = true;
         public int Strokes { get; private set; }
         public bool Holed { get; private set; }
         public Vector3 TeePosition => tee ? tee.position : initialTeePosition;
+        public float CupDropSoundDuration => cupDropSound ? cupDropSound.length : 0f;
         Rigidbody body;
         Grabbable grabbable;
         Vector3 initialTeePosition;
@@ -68,11 +70,28 @@ namespace MiniGolf
         {
             if (Holed || !shotEligible || Strokes == 0 || IsHeld || body.isKinematic) return;
             Holed = true;
+            PlayCupDropSound();
             shotEligible = false;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true;
             UpdateScore();
+        }
+
+        void PlayCupDropSound()
+        {
+            if (!cupDropSound) return;
+
+            GameObject soundObject = new GameObject("Sonido bola en cazoleta");
+            soundObject.transform.position = transform.position;
+            AudioSource source = soundObject.AddComponent<AudioSource>();
+            source.clip = cupDropSound;
+            source.playOnAwake = false;
+            source.spatialBlend = 0.35f;
+            source.minDistance = 2f;
+            source.maxDistance = 14f;
+            source.Play();
+            Destroy(soundObject, cupDropSound.length + 0.1f);
         }
 
         [ContextMenu("Reiniciar bola")]
