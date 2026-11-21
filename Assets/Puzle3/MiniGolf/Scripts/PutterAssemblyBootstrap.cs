@@ -67,11 +67,12 @@ namespace MiniGolf
             var looseVisual = loose.transform.Find("Cabeza");
             if (looseVisual) looseVisual.localPosition = Vector3.zero;
             var looseCollider = loose.GetComponent<BoxCollider>();
+
             if (looseCollider)
             {
-                looseCollider.size = new Vector3(0.13f, 0.075f, 0.065f);
                 looseCollider.center = Vector3.zero;
-                looseCollider.isTrigger = false; // The loose head must collide with the floor.
+                looseCollider.size = new Vector3(0.18358f, 0.10927f, 0.065f);
+                looseCollider.isTrigger = false;
             }
             var colliderSurface = loose.GetComponent<ColliderSurface>();
 
@@ -118,8 +119,8 @@ namespace MiniGolf
             var shaftCollider = shaft.GetComponent<BoxCollider>();
             if (shaftCollider)
             {
-                shaftCollider.center = new Vector3(0f, -0.4f, 0f);
-                shaftCollider.size = new Vector3(0.075f, 0.9f, 0.075f);
+                shaftCollider.center = new Vector3(0.00519f, -0.2372f, 0.03285f);
+                shaftCollider.size = new Vector3(0.03384f, 0.77592f, 0.03314f);
                 shaftCollider.isTrigger = false;
             }
 
