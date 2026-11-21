@@ -61,11 +61,16 @@ public static class BuildWoodenScoreboard
     {
         string path = Materials + "Texto con profundidad.mat";
         Material result = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (result) return result;
+        if (result)
+        {
+            result.SetColor("_Color", new Color(0.82f, 0.67f, 0.39f));
+            EditorUtility.SetDirty(result);
+            return result;
+        }
         Shader shader = Shader.Find("MiniGolf/Texto marcador con profundidad");
         if (!shader) throw new InvalidOperationException("No se encontró el shader del texto del marcador.");
         result = new Material(shader) { name = "Texto con profundidad" };
-        result.SetColor("_Color", Color.white);
+        result.SetColor("_Color", new Color(0.82f, 0.67f, 0.39f));
         AssetDatabase.CreateAsset(result, path);
         return result;
     }
