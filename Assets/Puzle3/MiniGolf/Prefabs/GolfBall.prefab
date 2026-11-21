@@ -155,3 +155,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiniGolf.GolfBall
   tee: {fileID: 0}
   scoreboard: {fileID: 0}
+  cupDropSound: {fileID: 8300000, guid: b7d70d17a3d04c29b87dfb5d1bc32b11, type: 3}

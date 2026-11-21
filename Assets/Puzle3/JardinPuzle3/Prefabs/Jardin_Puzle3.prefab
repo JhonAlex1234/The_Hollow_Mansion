@@ -3868,6 +3868,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IRV.JardinPuzle3.FinalJardinMinigolf
   bola: {fileID: 8416907412554243748}
+  musicaFinal: {fileID: 8300000, guid: 3be0d34fd858486cb094513e240026e2, type: 3}
+  volumenMusicaFinal: 0.7
   alCompletar:
     m_PersistentCalls:
       m_Calls: []
