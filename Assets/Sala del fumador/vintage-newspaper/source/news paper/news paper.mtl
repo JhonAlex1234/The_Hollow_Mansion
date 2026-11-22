@@ -1,0 +1,6 @@
+# Exported from Nomad Sculpt
+
+newmtl Plane
+ map_Kd classic-newspaper-print-texture-photo.jpg
+ map_roughness classic-newspaper-print-texture-photo.jpg
+ map_tangentSpaceNormal classic-newspaper-print-texture-photo_nz.jpg

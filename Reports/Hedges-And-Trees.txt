@@ -1,0 +1,8 @@
+Ajuste de arbustos y arboles
+
+26 instancias Green wall: Mesh LOD Selection Bias +1, manteniendo seleccion automatica y colisiones originales. Material Leaf: normal map desvinculado y keyword NORMALMAP retirado; textura de color, alpha clip, doble cara e iluminacion conservadas. La textura normal original sigue en Assets y la copia previa permite restaurar su referencia.
+
+3 nuevos arboles Tree.fbx (modelo actual, dos mallas), dentro de DecoracionJardin: (-16,0,12), (0,0,12), (15,0,11). Escalas 0.48/0.50/0.46. Mesh LOD Selection Bias +2 para ambos renderers nuevos, sin Static Batching, reutilizando materiales originales. No se recuperan robles eliminados. Nuevas instancias decorativas sin colliders anadidos. Comprobar posiciones en Editor; regenerar iluminacion y oclusion para sombras nuevas.
+
+Validacion: solo cambian las 26 instancias de arbusto y la lista de hijos de DecoracionJardin; se agregan tres instancias y tres referencias Transform. Scripts, interacciones, colliders y objetos existentes sin cambios. No se han medido FPS: verificar en Quest vista del laberinto con misma frecuencia y posiciones. Los nuevos arboles tambien anaden coste aunque se favorezcan LODs inferiores.
+Copia: C:/Users/jhona/Documents/GitHub/IRV Class/.utmp/HedgesTrees-1795369737459
