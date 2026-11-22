@@ -212,32 +212,20 @@ public class KeyTurnController : MonoBehaviour
 
 
 
-        // Calculamos cuánto ha rotado el mando desde
-        // el momento en que agarramos la llave.
-        Quaternion delta =
-            Quaternion.Inverse(handStartRotation) *
-            activeHand.rotation;
+        // Medimos el giro del mando alrededor del eje real de la cerradura.
+        // La dirección positiva coincide con la animación hacia la derecha.
+        Quaternion handDelta = activeHand.rotation * Quaternion.Inverse(handStartRotation);
+        Quaternion rightTurnDelta = keySnapPoint.rotation * Quaternion.Inverse(keyTurnedPoint.rotation);
+        rightTurnDelta.ToAngleAxis(out _, out Vector3 rightTurnAxis);
 
-
-        delta.ToAngleAxis(
-            out float angle,
-            out Vector3 axis
+        Vector3 handRotationVector = new Vector3(handDelta.x, handDelta.y, handDelta.z);
+        float twistRadians = 2f * Mathf.Atan2(
+            Vector3.Dot(handRotationVector, rightTurnAxis),
+            handDelta.w
         );
+        float angle = Mathf.DeltaAngle(0f, twistRadians * Mathf.Rad2Deg);
 
-
-        if (angle > 180f)
-        {
-            angle -= 360f;
-        }
-
-
-        // IMPORTANTE:
-        // Recuperamos el sistema que YA comprobamos
-        // que hace rotar visualmente la llave.
-        angle = Mathf.Abs(angle);
-
-
-        // 90 grados del mando = recorrido completo.
+        // 90 grados hacia la derecha = recorrido completo.
         float handProgress = angle / 90f;
 
         handProgress *= sensitivity;
@@ -289,12 +277,14 @@ public class KeyTurnController : MonoBehaviour
 
         // Interpolamos únicamente entre las dos
         // orientaciones que hemos definido en la cerradura.
-        Quaternion targetRotation =
-            Quaternion.Slerp(
-                keySnapPoint.rotation,
-                keyTurnedPoint.rotation,
-                turnProgress
-            );
+        Quaternion snapRotation = keySnapPoint.rotation;
+        Quaternion turnDelta = keyTurnedPoint.rotation * Quaternion.Inverse(snapRotation);
+        Quaternion rightTurnRotation = Quaternion.Inverse(turnDelta) * snapRotation;
+        Quaternion targetRotation = Quaternion.Slerp(
+            snapRotation,
+            rightTurnRotation,
+            turnProgress
+        );
 
         // La posición NO cambia.
         // La llave permanece dentro de la cerradura.
