@@ -1,3 +1,4 @@
+using System.Collections;
 using Oculus.Interaction;
 using UnityEngine;
 
@@ -20,6 +21,7 @@ namespace MiniGolf
         Vector3 initialTeePosition;
         float lastHit = -1f;
         bool shotEligible;
+        Coroutine settling;
         bool IsHeld => (directGrab && directGrab.IsHeld) ||
                        (grabbable && grabbable.GrabPoints.Count > 0);
 
@@ -66,7 +68,7 @@ namespace MiniGolf
             UpdateScore();
         }
 
-        public void CompleteHole()
+        public void CompleteHole(Transform restingPoint = null)
         {
             if (Holed || !shotEligible || Strokes == 0 || IsHeld || body.isKinematic) return;
             Holed = true;
@@ -75,9 +77,25 @@ namespace MiniGolf
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.isKinematic = true;
+            if (restingPoint) settling = StartCoroutine(SettleInCup(restingPoint.position));
             UpdateScore();
         }
 
+        IEnumerator SettleInCup(Vector3 target)
+        {
+            const float duration = 0.4f;
+            Vector3 start = body.position;
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.fixedDeltaTime;
+                float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
+                body.MovePosition(Vector3.Lerp(start, target, progress));
+                yield return new WaitForFixedUpdate();
+            }
+            body.position = target;
+            settling = null;
+        }
         void PlayCupDropSound()
         {
             if (!cupDropSound) return;
@@ -99,6 +117,7 @@ namespace MiniGolf
         {
             if (!body) body = GetComponent<Rigidbody>();
             shotEligible = false;
+            if (settling != null) { StopCoroutine(settling); settling = null; }
             if (directGrab) directGrab.ForceRelease();
             body.isKinematic = false;
             body.linearVelocity = Vector3.zero;
