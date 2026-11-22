@@ -1,0 +1,13 @@
+Revision de minigolf, flores y balaustrada
+
+Minigolf: 27 piezas geometricas inmoviles del prefab EnSamblable ahora ContributeGI + BatchingStatic; RenderingLayerMask original OR 2. Textos dinamicos, bola, putter, scripts, colliders y transformaciones sin cambios.
+Flores LOD1 08/09/11/12: FBX tiene solo un canal UV por malla. Activada generacion UV2 para lightmaps. Materiales conservados. Requiere nuevo bake.
+Balaustrada: renderers hijos de tres prefabs sin ContributeGI; se activa GI y batching para LOD Group tradicional. LOD0 de 0.008 a 0.25; LOD1 de 0.003 a 0.10; umbral de culling final 0.0005 conservado. El modelo fuente solo tiene UV1, activada generacion UV2.
+Los tres prefabs se comparten: cambios heredados por todas sus instancias que no tengan overrides.
+
+Coste: 86 modulos blstrs a LOD0 son aprox 337292 triangulos (3922*86). A LOD1 159960 (1860*86), LOD2 22102 (257*86). Estimacion maxima de geometria de esos modulos, no triangulos visibles medidos ni FPS. Aparte hay 82+4 pilares y arboles densos.
+Follaje doble cara/alpha clip genera sobrepintado; Mesh LOD no elimina coste de fragmentos. Revisar perfilado Quest CPU/GPU en vistas de muchos elementos y comprobar posibles aumentos de draw calls de la pasada anterior. No tocar intensidad del sol para compensar falta de bake.
+No se han agregado Light Probes: la escena principal no serializa ningun grupo, revisar prefabs anidados y crear cobertura para bola, putter y objetos dinamicos en Editor.
+
+Validacion de archivo: mismos bloques e IDs; sin cambios en scripts, colliders ni transformaciones. Pendiente comprobacion visual despues de nuevo bake y medicion CPU/GPU en Quest.
+Copia: C:/Users/jhona/Documents/GitHub/IRV Class/.utmp/GardenLightingLOD-1795364811358
