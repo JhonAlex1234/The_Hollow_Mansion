@@ -50,7 +50,9 @@ public static class AjustarFuenteNueva
         float radioInterior = ancho * 0.14f;
         Vector3 posicionAgua = new Vector3(limites.center.x, limites.min.y + alto * 0.09f, limites.center.z);
         Vector3 escalaAgua = new Vector3(radioExterior, alto * 0.06f, radioExterior);
-        Vector3 posicionBola = new Vector3(limites.center.x + ancho * 0.22f, limites.min.y + alto * 0.035f, limites.center.z - ancho * 0.05f);
+        // La bandeja superior oculta el centro de la pila inferior. Dejamos
+        // la bola sobre su suelo visible, entre la bandeja y el borde exterior.
+        Vector3 posicionBola = new Vector3(limites.center.x + ancho * 0.35f, limites.min.y + alto * 0.037f, limites.center.z - ancho * 0.05f);
 
         Mesh mallaAgua = AssetDatabase.LoadAssetAtPath<Mesh>(MallaAgua);
         if (!mallaAgua)

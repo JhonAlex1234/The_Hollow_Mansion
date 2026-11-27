@@ -51,10 +51,31 @@ public static class CrearFuenteOrnamental
         FuenteOrnamentalControl control = UnityEngine.Object.FindFirstObjectByType<FuenteOrnamentalControl>();
         Transform agua = control ? control.transform.Find("Agua que se vacía") : null;
         Transform bola = control && control.BolaEnUso ? control.BolaEnUso.transform : null;
-        float alturaSobreFondo = bola ? Vector3.Dot(bola.position -
-            control.transform.TransformPoint(new SerializedObject(control).FindProperty("posicionBolaLocal").vector3Value), control.transform.up) : -1f;
+        Vector3 puntoBola = control ? control.transform.TransformPoint(
+            new SerializedObject(control).FindProperty("posicionBolaLocal").vector3Value) : Vector3.zero;
+        Vector3 desplazamiento = bola ? bola.position - puntoBola : Vector3.zero;
+        float alturaSobreFondo = bola ? Vector3.Dot(desplazamiento, control.transform.up) : -1f;
+        float distanciaHorizontal = bola ? Vector3.ProjectOnPlane(desplazamiento, control.transform.up).magnitude : float.PositiveInfinity;
+        MeshRenderer aspectoBola = bola ? bola.GetComponentInChildren<MeshRenderer>() : null;
+        float diametroVisible = aspectoBola ? aspectoBola.bounds.size.magnitude : 0f;
+        bool tapadaDesdeArriba = false;
+        Transform modelo = control ? control.transform.Find("fountain_4_light") : null;
+        if (bola && modelo)
+        {
+            float alturaSuperiorBola = bola.position.y + 0.03f;
+            foreach (RaycastHit impacto in Physics.RaycastAll(bola.position + Vector3.up * 3f, Vector3.down, 3f))
+            {
+                if (impacto.collider.transform.IsChildOf(modelo) && impacto.point.y > alturaSuperiorBola)
+                {
+                    tapadaDesdeArriba = true;
+                    break;
+                }
+            }
+        }
         if (control && control.Vaciada && agua && !agua.gameObject.activeSelf &&
             bola && bola.gameObject.activeSelf && alturaSobreFondo >= 0.01f &&
+            distanciaHorizontal < 0.10f && !tapadaDesdeArriba &&
+            aspectoBola && aspectoBola.enabled && diametroVisible > 0.06f &&
             !control.transform.Find("Bola_de_golf_oculta").gameObject.activeSelf ==
             (bola.GetComponent<GolfBall>() != null))
         {
@@ -65,8 +86,9 @@ public static class CrearFuenteOrnamental
         else
         {
             EditorApplication.update -= ComprobarVaciado;
-            Debug.LogError("FUENTE_PRUEBA_ERROR: la bola no quedó apoyada en el fondo. Altura sobre fondo: " +
-                alturaSobreFondo.ToString("F3"));
+            Debug.LogError("FUENTE_PRUEBA_ERROR: bola fuera del fondo visible. Altura=" +
+                alturaSobreFondo.ToString("F3") + ", distancia=" + distanciaHorizontal.ToString("F3") +
+                ", tapada=" + tapadaDesdeArriba + ", diametroVisible=" + diametroVisible.ToString("F3"));
         }
     }
 

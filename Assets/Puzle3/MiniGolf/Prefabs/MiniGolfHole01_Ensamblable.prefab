@@ -2892,7 +2892,7 @@ MonoBehaviour:
   looseHeadOffset: {x: 0.55, y: 0.025, z: 0}
   headSpawn: {fileID: 0}
   shaftSpawn: {fileID: 0}
-  sonidoEncaje: {fileID: 8300000, guid: 300232572f6b23c479ef15a2c0beb968, type: 3}
+  sonidoEncaje: {fileID: 8300000, guid: 69e0b8577451498689f2d3e1b3942791, type: 3}
 --- !u!1 &7898058455931812751
 GameObject:
   m_ObjectHideFlags: 0
