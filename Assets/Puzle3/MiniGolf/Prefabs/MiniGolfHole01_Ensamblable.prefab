@@ -1443,7 +1443,7 @@ MeshRenderer:
   m_RenderingLayerMask: 3
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 25a051f1666818548a3336868c3e68be, type: 2}
+  - {fileID: 2100000, guid: 1484d61845c94325bd8ee13acfcd7c13, type: 2}
   - {fileID: 2100000, guid: b1a2a1c190568254089b6640b4a26670, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -2892,7 +2892,7 @@ MonoBehaviour:
   looseHeadOffset: {x: 0.55, y: 0.025, z: 0}
   headSpawn: {fileID: 0}
   shaftSpawn: {fileID: 0}
-  sonidoEncaje: {fileID: 8300000, guid: 300232572f6b23c479ef15a2c0beb968, type: 3}
+  sonidoEncaje: {fileID: 8300000, guid: 69e0b8577451498689f2d3e1b3942791, type: 3}
 --- !u!1 &7898058455931812751
 GameObject:
   m_ObjectHideFlags: 0

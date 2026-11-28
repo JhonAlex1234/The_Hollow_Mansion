@@ -1,0 +1,5 @@
+Classic White Coffered Ceiling by CAN OF TEXTURES (Blendkit).
+https://www.blendkit.com/asset-gallery-detail/f7833dca-0b55-437b-9309-dd1f68c438fe/
+Royalty Free; do not distribute the raw source textures separately.
+
+ClassicWhiteCoffered_VisibleAlbedo.png: AI-generated diffuse texture based on the Blendkit normal-map layout, added to make the coffers visible under room lighting.

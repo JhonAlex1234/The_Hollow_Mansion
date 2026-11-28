@@ -17,10 +17,18 @@ public static class RoundGolfHole
     public static void Apply()
     {
         Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(MeshPath);
+        Mesh rebuiltMesh = BuildMesh();
         if (!mesh)
         {
-            mesh = BuildMesh();
+            mesh = rebuiltMesh;
             AssetDatabase.CreateAsset(mesh, MeshPath);
+        }
+        else
+        {
+            // Keep the asset GUID so both prefabs retain their mesh reference.
+            EditorUtility.CopySerialized(rebuiltMesh, mesh);
+            UnityEngine.Object.DestroyImmediate(rebuiltMesh);
+            EditorUtility.SetDirty(mesh);
         }
 
         string[] prefabs =
@@ -47,7 +55,7 @@ public static class RoundGolfHole
             if (!detector || !detector.GetComponent<MiniGolf.GolfCup>())
                 throw new InvalidOperationException("Falta el detector del hoyo en " + path);
 
-            Material turf = AssetDatabase.LoadAssetAtPath<Material>(Root + "Cesped.mat");
+            Material turf = AssetDatabase.LoadAssetAtPath<Material>(Root + "Cesped_borde_hoyo.mat");
             Material dark = AssetDatabase.LoadAssetAtPath<Material>(Root + "Interior hoyo.mat");
             if (!turf || !dark)
                 throw new InvalidOperationException("Faltan materiales del hoyo.");
@@ -137,6 +145,11 @@ public static class RoundGolfHole
 
         var mesh = new Mesh { name = "Hoyo circular 16 cm" };
         mesh.SetVertices(vertices);
+        // The grass material needs UVs; without them the square filler samples a dark pixel.
+        var uvs = new List<Vector2>(vertices.Count);
+        foreach (Vector3 vertex in vertices)
+            uvs.Add(new Vector2(vertex.x * 6.25f + 0.5f, vertex.z * 6.25f + 0.5f));
+        mesh.SetUVs(0, uvs);
         mesh.subMeshCount = 2;
         mesh.SetTriangles(top, 0);
         mesh.SetTriangles(inside, 1);
