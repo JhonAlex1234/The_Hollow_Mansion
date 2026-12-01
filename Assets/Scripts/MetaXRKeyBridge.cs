@@ -13,6 +13,11 @@ public class MetaXRKeyBridge : MonoBehaviour
     [Header("Physics")]
     [SerializeField] private Rigidbody keyRigidbody;
 
+    [Header("Agarre de la llave insertada")]
+    [SerializeField] private BoxCollider insertedGrabCollider;
+    [SerializeField] private Vector3 insertedGrabCenter;
+    [SerializeField] private Vector3 insertedGrabSize = new Vector3(0.075f, 0.065f, 0.09f);
+
     private bool wasGrabbed;
     private bool hasBeenGrabbed;
     private RigidbodyConstraints originalConstraints;
@@ -167,6 +172,14 @@ public class MetaXRKeyBridge : MonoBehaviour
     public void LockIntoSocket()
     {
         inserted = true;
+
+        // La mano alcanza la anilla que queda fuera del pomo, sin chocar con el metal.
+        if (insertedGrabCollider != null)
+        {
+            insertedGrabCollider.center = insertedGrabCenter;
+            insertedGrabCollider.size = insertedGrabSize;
+            insertedGrabCollider.isTrigger = true;
+        }
 
         if (keyRigidbody != null)
         {

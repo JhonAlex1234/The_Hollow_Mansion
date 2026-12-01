@@ -40,13 +40,11 @@ namespace IRV.CampanaArmario
         {
             if (!centroCampana || !puntaBadajo || !agarreBadajo || !puerta || !puertaDerecha)
             {
-                Debug.LogError("CAMPANA: asigna la campana, el badajo y AMBAS puertas superiores.", this);
                 enabled = false;
                 return;
             }
             if (puerta == puertaDerecha)
             {
-                Debug.LogError("CAMPANA: las dos referencias de puerta apuntan al mismo objeto.", this);
                 enabled = false;
                 return;
             }
@@ -92,13 +90,6 @@ namespace IRV.CampanaArmario
             resuelto = true;
             if (sonido) sonido.PlayOneShot(CrearSonidoCampana());
             if (audioPuerta != null) audioPuerta.PlayOneShot(sonidoPuerta);
-            Debug.Log("CAMPANA_ARMARIO_RESUELTO: se abren las dos puertas superiores.", this);
-        }
-
-        [ContextMenu("Tocar campana (prueba en Play)")]
-        private void ResolverParaPrueba()
-        {
-            if (Application.isPlaying && !resuelto) Resolver();
         }
 
         private static AudioClip CrearSonidoCampana()

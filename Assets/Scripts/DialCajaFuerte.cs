@@ -31,7 +31,6 @@ public class DialCajaFuerte : MonoBehaviour
         if (agarrable == null) agarrable = rueda.GetComponent<Grabbable>();
         if (rueda == null || cifraVisible == null || agarrable == null)
         {
-            Debug.LogError("DialCajaFuerte necesita Rueda, Cifra Visible y Grabbable.", this);
             enabled = false;
             return;
         }

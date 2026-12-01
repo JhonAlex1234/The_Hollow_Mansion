@@ -1,5 +1,0 @@
-Source: https://www.cgtrader.com/free-3d-models/sports/equipment/golf-ball-a50f3cf8-f21b-4f79-b6b6-2e1a02c8cd32
-Creator: marlis
-License: CGTrader Royalty Free License (no AI)
-The original model was reduced to one ball, centered and resized for the Unity prefab.
-GolfBall_Dimpled.fbx is a derived mesh with physical dimples; the prefab keeps its original scale and sphere collider.

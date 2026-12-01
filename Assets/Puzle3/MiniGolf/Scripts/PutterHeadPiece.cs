@@ -71,7 +71,7 @@ namespace MiniGolf
 
             grabbable.enabled = false;
 
-            // Detener las físicas
+            // Detener las fisicas
             body.isKinematic = true;
             body.detectCollisions = false;
 
@@ -83,7 +83,6 @@ namespace MiniGolf
             transform.localPosition = Vector3.zero;
             transform.localRotation = Quaternion.identity;
 
-            Debug.Log("MINIGOLF: Cabeza ensamblada correctamente.");
         }
     }
 }

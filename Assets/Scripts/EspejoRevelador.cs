@@ -50,16 +50,9 @@ public class EspejoRevelador : MonoBehaviour
         if (linternaEspecial == null || superficie == null ||
             (mensaje == null && inscripcionRenderer == null))
         {
-            Debug.LogError("EspejoRevelador: asigna Linterna Especial, Superficie y un Mensaje o Inscripcion Renderer.", this);
             enabled = false;
         }
 
-        if (inscripcionRenderer != null &&
-            (inscripcionRenderer.sharedMaterial == null ||
-             !inscripcionRenderer.sharedMaterial.HasProperty(RevealIntensity)))
-        {
-            Debug.LogWarning("EspejoRevelador: el material de la inscripcion no usa el shader Espejo/InscripcionRevelable.", this);
-        }
     }
 
     private void OnEnable()

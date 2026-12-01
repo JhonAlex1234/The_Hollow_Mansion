@@ -43,13 +43,11 @@ namespace IRV.TazasCajon
         {
             if (!tazaFaltante || !agarre || !lugarCorrecto || !puertaIzquierda || !puertaDerecha)
             {
-                Debug.LogError("TAZAS: faltan referencias de taza, agarre, lugar correcto o AMBAS puertas inferiores.", this);
                 enabled = false;
                 return;
             }
             if (puertaIzquierda == puertaDerecha)
             {
-                Debug.LogError("TAZAS: ambas referencias de puerta apuntan al mismo objeto.", this);
                 enabled = false;
                 return;
             }
@@ -57,7 +55,6 @@ namespace IRV.TazasCajon
             cuerpoTaza = tazaFaltante.GetComponent<Rigidbody>();
             if (!cuerpoTaza)
             {
-                Debug.LogError("TAZAS: la taza movil necesita Rigidbody.", tazaFaltante);
                 enabled = false;
                 return;
             }
@@ -106,13 +103,7 @@ namespace IRV.TazasCajon
                 Vector3 centroArmario = (puertaIzquierda.position + puertaDerecha.position) * 0.5f;
                 AudioSource.PlayClipAtPoint(sonidoPuertas, centroArmario, 0.8f);
             }
-            Debug.Log("TAZAS_ARMARIO_RESUELTO: taza colocada; se abren las dos puertas inferiores.", this);
         }
 
-        [ContextMenu("Colocar taza correcta (prueba en Play)")]
-        private void ResolverParaPrueba()
-        {
-            if (Application.isPlaying && !resuelto) Resolver();
-        }
     }
 }

@@ -28,7 +28,6 @@ namespace IRV.CampanaArmario
         private void Start()
         {
             rig = FindAnyObjectByType<OVRCameraRig>();
-            if (!rig) Debug.LogError("CAMPANA: falta OVRCameraRig para agarrar el badajo.", this);
         }
 
         private void Update()

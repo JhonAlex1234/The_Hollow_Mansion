@@ -42,7 +42,6 @@ namespace MiniGolf
             var originalPutter = GetComponentInChildren<GolfPutter>(true);
             if (!originalPutter || !originalPutter.head)
             {
-                Debug.LogError("MINIGOLF: no se encontró el putter original para separar sus piezas.", this);
                 return;
             }
 
@@ -71,7 +70,6 @@ namespace MiniGolf
             var shaftHead = putter.head;
             if (!shaftHead)
             {
-                Debug.LogError("MINIGOLF: la copia de la varilla perdió la referencia a su cabeza.", this);
                 Destroy(shaft);
                 return;
             }
@@ -176,8 +174,6 @@ namespace MiniGolf
             var directGrab = shaft.AddComponent<ControllerPutterGrab>();
             putter.directGrab = directGrab;
             armarioVarilla = shaftSpawn ? shaftSpawn.GetComponentInParent<CampanaAbreArmario>() : null;
-            if (shaftSpawn && !armarioVarilla)
-                Debug.LogError("MINIGOLF: no se encontró el controlador de la puerta del armario de la varilla.", this);
             agarreVarilla = directGrab;
             grabbableVarilla = shaftGrabbable;
             rayosVarilla = shaft.GetComponents<RayInteractable>();
@@ -190,7 +186,6 @@ namespace MiniGolf
             }
             originalPutter.gameObject.SetActive(false);
             Destroy(originalPutter.gameObject);
-            Debug.Log("MINIGOLF_TWO_PARTS_READY: varilla y cabeza separadas y agarrables.", this);
         }
     }
 }

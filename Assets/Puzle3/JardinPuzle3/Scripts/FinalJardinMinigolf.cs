@@ -18,7 +18,6 @@ namespace IRV.JardinPuzle3
         {
             if (!bola)
             {
-                Debug.LogError("JARDIN: falta la GolfBall del minigolf.", this);
                 enabled = false;
                 return;
             }
@@ -45,7 +44,6 @@ namespace IRV.JardinPuzle3
                 marcador.CompleteExperience(bola.Strokes);
             ReproducirMusicaFinal();
             alCompletar?.Invoke();
-            Debug.Log("JARDIN_EXPERIENCIA_COMPLETADA: la bola del jardín entró en el hoyo.", this);
         }
     }
 }

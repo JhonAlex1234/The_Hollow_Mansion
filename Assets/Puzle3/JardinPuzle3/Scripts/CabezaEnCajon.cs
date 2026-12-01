@@ -21,7 +21,6 @@ namespace IRV.JardinPuzle3
         {
             if (!tazas || !cajon || !ensamblaje)
             {
-                Debug.LogError("JARDIN: faltan referencias del cajón y el palo.", this);
                 enabled = false;
                 yield break;
             }
@@ -32,7 +31,6 @@ namespace IRV.JardinPuzle3
             cabeza = union ? union.looseHead : null;
             if (!cabeza)
             {
-                Debug.LogError("JARDIN: el minigolf no creó la cabeza suelta.", this);
                 enabled = false;
                 yield break;
             }
@@ -65,7 +63,6 @@ namespace IRV.JardinPuzle3
             foreach (RayInteractable interactable in cabeza.GetComponents<RayInteractable>())
                 interactable.enabled = true;
             union.enabled = true;
-            Debug.Log("JARDIN_CABEZA_LIBERADA: la cabeza real del palo puede recogerse del cajón.", this);
         }
     }
 }

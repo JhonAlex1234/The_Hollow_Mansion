@@ -14,7 +14,6 @@ public class ClockPortalActivator : MonoBehaviour
 
         if (portal == null)
         {
-            Debug.LogWarning("No se ha asignado el portal.", this);
             return;
         }
 

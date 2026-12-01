@@ -31,7 +31,6 @@ namespace MiniGolf
             IsAssembled = true;
             if (sonidoEncaje != null)
                 AudioSource.PlayClipAtPoint(sonidoEncaje, socket.position, 0.75f);
-            Debug.Log("MINIGOLF_PUTTER_ASSEMBLED: cabeza acoplada; ya se puede golpear.", this);
             return true;
         }
     }

@@ -9,7 +9,7 @@ namespace IRV.Libro
         [SerializeField] private Transform portada;
         [SerializeField] private GameObject hojaConPista;
         [SerializeField] private TextMeshPro textoCombinacion;
-        [SerializeField] private string combinacion = "1 - 2 - 3 - 4";
+        [SerializeField] private PuzleCajaFuerte cajaFuerte;
         [SerializeField] private bool contienePista = true;
         [SerializeField, Range(10f, 150f)] private float anguloParaMostrar = 65f;
 
@@ -22,20 +22,24 @@ namespace IRV.Libro
         {
             if (portada == null || hojaConPista == null || textoCombinacion == null)
             {
-                Debug.LogError("LIBRO: faltan referencias de la portada o de la pista.", this);
                 enabled = false;
                 return;
             }
 
             anguloCerrado = portada.localEulerAngles.y;
             papelExtraible = hojaConPista.GetComponent<PapelExtraible>();
-            textoCombinacion.text = combinacion;
             if (!contienePista)
             {
                 foreach (TextMeshPro texto in hojaConPista.GetComponentsInChildren<TextMeshPro>(true))
                     texto.enabled = false;
             }
             hojaConPista.SetActive(false);
+        }
+
+        private void Start()
+        {
+            if (contienePista && cajaFuerte != null)
+                textoCombinacion.text = cajaFuerte.CombinacionTexto;
         }
 
         private void Update()
@@ -47,19 +51,7 @@ namespace IRV.Libro
             Abierto = abiertaAhora;
             if (Abierto || papelExtraible == null || !papelExtraible.Extraido)
                 hojaConPista.SetActive(Abierto);
-            if (Abierto && contienePista) Debug.Log("LIBRO_ABIERTO: pista de la caja fuerte visible.", this);
         }
 
-        [ContextMenu("Abrir portada para prueba")]
-        public void AbrirParaPrueba()
-        {
-            if (Application.isPlaying && enabled) portada.localRotation = Quaternion.Euler(0f, 110f, 0f);
-        }
-
-        [ContextMenu("Cerrar portada para prueba")]
-        public void CerrarParaPrueba()
-        {
-            if (Application.isPlaying && enabled) portada.localRotation = Quaternion.Euler(0f, anguloCerrado, 0f);
-        }
     }
 }

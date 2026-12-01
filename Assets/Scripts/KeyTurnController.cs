@@ -160,9 +160,6 @@ public class KeyTurnController : MonoBehaviour
     {
         if (leftHand == null || rightHand == null)
         {
-            Debug.LogError(
-                "? Faltan Left Hand o Right Hand en KeyTurnController"
-            );
 
             return;
         }

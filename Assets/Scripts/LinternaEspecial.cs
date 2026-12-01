@@ -23,7 +23,5 @@ public class LinternaEspecial : MonoBehaviour
     {
         if (agarrable == null) agarrable = GetComponent<Grabbable>();
         if (foco == null) foco = GetComponentInChildren<Light>();
-        if (foco == null || agarrable == null)
-            Debug.LogWarning("LinternaEspecial necesita un foco Spot y un Grabbable asignados.", this);
     }
 }

@@ -42,12 +42,6 @@ namespace IRV.Libro
             }
         }
 
-        [ContextMenu("Extraer hoja para prueba")]
-        public void ExtraerParaPrueba()
-        {
-            if (Application.isPlaying && !Extraido) Extraer();
-        }
-
         private void Extraer()
         {
             transform.SetParent(null, true);

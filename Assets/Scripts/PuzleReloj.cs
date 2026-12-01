@@ -38,7 +38,6 @@ public class PuzleReloj : MonoBehaviour
     {
         if (ejeHoras == null || ejeMinutos == null || ejeHoras == ejeMinutos)
         {
-            Debug.LogError("PuzleReloj: asigna dos ejes distintos para horas y minutos.", this);
             enabled = false;
             return;
         }

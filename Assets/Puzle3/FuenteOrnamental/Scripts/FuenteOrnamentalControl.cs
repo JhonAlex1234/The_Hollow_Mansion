@@ -32,7 +32,6 @@ namespace IRV.Fuente
         {
             if (grifo == null || agua == null || bolaOculta == null)
             {
-                Debug.LogError("FUENTE: faltan referencias del grifo, agua o bola.", this);
                 enabled = false;
                 return;
             }
@@ -84,13 +83,6 @@ namespace IRV.Fuente
             if (bolaDelMinigolf) PosicionarBolaDelMinigolf();
             bolaEnUso.SetActive(true);
             Vaciada = true;
-            Debug.Log("FUENTE_VACIADA: la bola de golf está disponible.", this);
-        }
-
-        [ContextMenu("Abrir grifo para prueba")]
-        public void AbrirGrifoParaPrueba()
-        {
-            if (enabled && !Vaciada) IniciarVaciado();
         }
 
         private void IniciarVaciado()
@@ -105,7 +97,6 @@ namespace IRV.Fuente
             var esfera = bolaDelMinigolf.GetComponent<SphereCollider>();
             if (!esfera)
             {
-                Debug.LogError("FUENTE: la bola del minigolf necesita su SphereCollider.", bolaDelMinigolf);
                 enabled = false;
                 return;
             }

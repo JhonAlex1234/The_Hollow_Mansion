@@ -44,10 +44,6 @@ public class PuertaCajaFuerte : MonoBehaviour
             sonidoApertura.volume = 1f;
             sonidoApertura.PlayOneShot(clip);
         }
-        else
-        {
-            Debug.LogWarning("PuertaCajaFuerte: falta el sonido de apertura.", this);
-        }
 
         apertura = StartCoroutine(AnimarApertura());
     }

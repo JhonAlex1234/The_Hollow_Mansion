@@ -27,7 +27,6 @@ namespace MiniGolf
             grabCollider = GetComponent<Collider>();
             body = GetComponent<Rigidbody>();
             golfBall = GetComponent<GolfBall>();
-            if (!rig) Debug.LogError("MINIGOLF: falta OVRCameraRig para agarrar la pieza.", this);
         }
 
         private void Update()
@@ -81,7 +80,6 @@ namespace MiniGolf
             body.isKinematic = true;
             localPosition = anchor.InverseTransformPoint(transform.position);
             localRotation = Quaternion.Inverse(anchor.rotation) * transform.rotation;
-            Debug.Log("MINIGOLF_OBJECT_GRABBED: " + name + " / " + controller, this);
         }
 
         private void LateUpdate()

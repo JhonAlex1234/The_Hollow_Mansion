@@ -3,7 +3,12 @@ guid: 9d0389112784b6e4b90438b4dcc2e2f7
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VARomeCentreTable01_Model_7_u1_v1
+    second: {fileID: 2100000, guid: 9c11ed80a83ec494798a3e68f80b0ab4, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

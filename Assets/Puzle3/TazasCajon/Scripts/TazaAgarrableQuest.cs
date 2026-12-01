@@ -30,7 +30,6 @@ namespace IRV.TazasCajon
         private void Start()
         {
             rig = FindAnyObjectByType<OVRCameraRig>();
-            if (!rig) Debug.LogError("TAZAS: falta un OVRCameraRig para coger la taza.", this);
         }
 
         private void Update()

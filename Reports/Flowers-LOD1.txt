@@ -1,9 +1,0 @@
-Sustitucion directa por equivalentes LOD1 de Ornamental Flower Set.
-Furniture_foliageplant_08: 17 instancias; 2148 -> 909 triangulos por instancia.
-Furniture_foliageplant_09: 2 instancias; 1243 -> 601 triangulos por instancia.
-Furniture_foliageplant_11: 8 instancias; 2998 -> 764 triangulos por instancia.
-Furniture_foliageplant_12: 10 instancias; 2620 -> 912 triangulos por instancia.
-Total: 89186 -> 31887 triangulos fuente (-64.2%). No es una medicion de FPS.
-Solo se cambian GUIDs de los modelos y etiquetas LOD0 a LOD1. Identificadores internos de las parejas comprobados. Conservados overrides, IDs locales, transformaciones, scripts y componentes adicionales.
-Copia: C:/Users/jhona/Documents/GitHub/IRV Class/.utmp/Flowers-LOD1-1795363501902
-Al cambiar la geometria y las UV, comprobar las flores y regenerar la iluminacion/oclusion si aparecen discrepancias con el bake anterior antes de la build final.
