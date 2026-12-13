@@ -69,6 +69,7 @@ public class MetaXRKeyBridge : MonoBehaviour
         if (locked) return;
 
         bool isGrabbed = IsGrabbed;
+        // Coordinamos los agarres de Meta XR y XR Toolkit para que no compitan por la llave.
         bool isXRGrabbed = xrGrab != null && xrGrab.isSelected;
 
         if (!hasBeenGrabbed)
@@ -178,6 +179,7 @@ public class MetaXRKeyBridge : MonoBehaviour
         {
             insertedGrabCollider.center = insertedGrabCenter;
             insertedGrabCollider.size = insertedGrabSize;
+            // Ajustamos la zona que permite sujetar la parte visible de la llave insertada.
             insertedGrabCollider.isTrigger = true;
         }
 
@@ -193,6 +195,7 @@ public class MetaXRKeyBridge : MonoBehaviour
     public void BloquearLlave()
     {
         if (locked) return;
+        // Tras abrir la cerradura, bloqueamos nuevas interacciones con la llave.
         locked = true;
         inserted = true;
         wasGrabbed = false;

@@ -33,6 +33,7 @@ namespace MiniGolf
         {
             if (!depthTextMaterial) return;
             if (textureBlock == null) textureBlock = new MaterialPropertyBlock();
+            // Aplicamos a cada texto el material que respeta la profundidad de las paredes.
             foreach (TextMesh label in GetComponentsInChildren<TextMesh>(true))
             {
                 if (!label.font) continue;
@@ -54,6 +55,7 @@ namespace MiniGolf
             if (!status) return;
 
             bool complete = experienceComplete || ballHoled;
+            // Actualizamos el mensaje del marcador según el estado de la partida.
             status.text = complete ? "EXPERIENCIA\nCOMPLETADA" : "EN JUEGO";
             status.characterSize = complete ? 0.012f : 0.019f;
             status.color = complete

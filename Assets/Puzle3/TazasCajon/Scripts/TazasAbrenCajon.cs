@@ -67,6 +67,7 @@ namespace IRV.TazasCajon
         {
             if (!resuelto)
             {
+                // Comprobamos posición y orientación solo después de soltar la taza.
                 if (!agarre.EstaAgarrada && EstaEnSuSitio()) Resolver();
                 return;
             }
@@ -95,6 +96,7 @@ namespace IRV.TazasCajon
             cuerpoTaza.angularVelocity = Vector3.zero;
             cuerpoTaza.isKinematic = true;
             cuerpoTaza.useGravity = false;
+            // Fijamos la taza en su lugar antes de abrir las puertas del armario.
             tazaFaltante.SetPositionAndRotation(lugarCorrecto.position, lugarCorrecto.rotation);
             agarre.enabled = false;
 

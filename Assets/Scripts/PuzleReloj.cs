@@ -53,13 +53,16 @@ public class PuzleReloj : MonoBehaviour
         if (Resuelto)
             return;
 
+        // Convertimos la hora objetivo a grados: 30 por hora y 6 por minuto.
         float horas = (horaObjetivo % 12) * 30f;
         if (horasEntreNumeros)
             horas += minutoObjetivo * 0.5f;
 
+        // Comprobamos que ambas manecillas señalen la hora correcta dentro de la tolerancia.
         bool correcta = Coincide(ejeHoras, horas, offsetHoras)
             && Coincide(ejeMinutos, minutoObjetivo * 6f, offsetMinutos);
 
+        // Exigimos que la posición correcta se mantenga para evitar activaciones accidentales.
         tiempoCorrecto = correcta ? tiempoCorrecto + Time.deltaTime : 0f;
         if (tiempoCorrecto < segundosEnPosicion)
             return;

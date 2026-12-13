@@ -23,6 +23,7 @@ namespace MiniGolf
         private void Update()
         {
             if (!agarreVarilla || !shaftSpawn) return;
+            // Habilitamos el agarre de la varilla únicamente cuando el armario está abierto.
             bool abierta = armarioVarilla && armarioVarilla.Resuelto && armarioVarilla.AnguloActual >= 60f;
             if (abierta != varillaAccesible) EstablecerAccesoVarilla(abierta);
         }
@@ -51,6 +52,7 @@ namespace MiniGolf
 
             // Both playable pieces use a fresh copy of the grab setup that works
             // for the loose head. The original nested prefab is removed below.
+            // Creamos la varilla a partir del putter original conservando su configuración de agarre.
             var shaft = Instantiate(originalPutter.gameObject, transform);
             shaft.name = "Varilla_y_grip";
             shaft.transform.SetPositionAndRotation(
@@ -74,6 +76,7 @@ namespace MiniGolf
                 return;
             }
 
+            // Creamos una cabeza independiente que el jugador podrá unir a la varilla.
             var loose = Instantiate(originalPutter.gameObject, transform);
             loose.name = "Cabeza_suelta";
             loose.transform.SetPositionAndRotation(

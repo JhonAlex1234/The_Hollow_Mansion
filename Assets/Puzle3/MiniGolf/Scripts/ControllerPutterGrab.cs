@@ -67,6 +67,7 @@ namespace MiniGolf
             if (controller == OVRInput.Controller.LTouch && leftOwner) return;
             if (controller == OVRInput.Controller.RTouch && rightOwner) return;
             Vector3 closest = grabCollider.ClosestPoint(anchor.position);
+            // Solo agarramos la pieza si el mando está junto a su collider.
             if (Vector3.Distance(closest, anchor.position) > grabDistance) return;
 
             if (golfBall) golfBall.CancelShot();
@@ -77,6 +78,7 @@ namespace MiniGolf
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
             body.useGravity = false;
+            // Mientras se sostiene, el objeto sigue la mano y deja de responder a la gravedad.
             body.isKinematic = true;
             localPosition = anchor.InverseTransformPoint(transform.position);
             localRotation = Quaternion.Inverse(anchor.rotation) * transform.rotation;

@@ -14,6 +14,7 @@ public class DoorHandleAnchor : MonoBehaviour
 
     private void LateUpdate()
     {
+        // Restauramos la pose local del punto de agarre tras los movimientos del fotograma.
         transform.localPosition = initialLocalPosition;
         transform.localRotation = initialLocalRotation;
     }

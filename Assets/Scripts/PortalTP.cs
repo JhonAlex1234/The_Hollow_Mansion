@@ -26,6 +26,7 @@ public class PortalTeleport : MonoBehaviour
             destination == null)
             return;
 
+        // Solo activamos el portal si entra un collider perteneciente al jugador.
         if (other.transform != playerRig &&
             !other.transform.IsChildOf(playerRig))
             return;
@@ -41,6 +42,7 @@ public class PortalTeleport : MonoBehaviour
         if (fuenteAudio != null && sonidoTeletransporte != null)
             fuenteAudio.PlayOneShot(sonidoTeletransporte);
 
+        // Sustituimos el ambiente interior por los sonidos del jardín.
         if (musicaInterior != null) musicaInterior.Stop();
         if (pajarosJardin != null) pajarosJardin.Play();
         if (aguaJardin != null) aguaJardin.Play();
@@ -66,6 +68,7 @@ public class PortalTeleport : MonoBehaviour
 
         // Compensar el desplazamiento de la cabeza
         // respecto al origen del rig.
+        // Compensamos la posición de la cabeza para aparecer exactamente en el destino.
         Vector3 headOffset =
             playerHead.position - playerRig.position;
 

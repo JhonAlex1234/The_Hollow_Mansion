@@ -57,6 +57,7 @@ namespace MiniGolf
             }
             bool held = IsHeld;
             Vector3 current = head.position;
+            // Calculamos cuánto se ha desplazado la cabeza del palo entre pasos de física.
             Vector3 travel = current - previousHead;
             // Sweep the head to avoid missing a small ball between physics frames.
             // Ignore acquisition/teleport motion so grabbing cannot count as a stroke.
@@ -67,6 +68,7 @@ namespace MiniGolf
                 Vector3 towardBall = ball.transform.position - previousHead;
                 if ((closest - ball.transform.position).sqrMagnitude < 0.065f * 0.065f &&
                     Vector3.Dot(travel, towardBall) > 0f)
+                    // Convertimos ese desplazamiento en velocidad para aplicar el golpe a la bola.
                     ball.Hit(travel / Time.fixedDeltaTime);
             }
             previousHead = current;

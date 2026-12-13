@@ -72,6 +72,7 @@ namespace MiniGolf
             grabbable.enabled = false;
 
             // Detener las fisicas
+            // Al ensamblar la cabeza, desactivamos su física para que no choque con el palo.
             body.isKinematic = true;
             body.detectCollisions = false;
 

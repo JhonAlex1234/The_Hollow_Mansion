@@ -64,6 +64,7 @@ namespace IRV.Fuente
 
             if (!vaciando)
             {
+                // Comprobamos si el grifo ha girado lo suficiente para iniciar el vaciado.
                 float giro = Mathf.Abs(Mathf.DeltaAngle(anguloInicial, grifo.localEulerAngles.z));
                 if (giro >= anguloParaAbrir) IniciarVaciado();
                 return;
@@ -81,6 +82,7 @@ namespace IRV.Fuente
             if (audioVaciado != null) audioVaciado.Stop();
             agua.gameObject.SetActive(false);
             if (bolaDelMinigolf) PosicionarBolaDelMinigolf();
+            // Mostramos la bola cuando el agua termina de desaparecer.
             bolaEnUso.SetActive(true);
             Vaciada = true;
         }
@@ -145,6 +147,7 @@ namespace IRV.Fuente
                     else limites.Encapsulate(punto);
                 }
 
+                // Añadimos colisión al modelo nuevo para que no se atraviese la fuente.
                 MeshCollider colision = filtro.GetComponent<MeshCollider>();
                 if (!colision) colision = filtro.gameObject.AddComponent<MeshCollider>();
                 colision.sharedMesh = filtro.sharedMesh;

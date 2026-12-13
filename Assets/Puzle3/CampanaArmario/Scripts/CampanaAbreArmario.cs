@@ -68,6 +68,7 @@ namespace IRV.CampanaArmario
             if (resuelto) return;
             float distancia = Vector3.Distance(puntaBadajo.position, centroCampana.position);
             bool dentro = distancia <= distanciaDeToque;
+            // Aceptamos un golpe nuevo solo si el badajo está agarrado.
             if (dentro && puntaEstabaFuera && agarreBadajo.EstaAgarrado)
                 Resolver();
             puntaEstabaFuera = !dentro;
@@ -81,6 +82,7 @@ namespace IRV.CampanaArmario
             Quaternion izquierdaAbierta = rotacionCerrada * Quaternion.Euler(0f, anguloDeApertura, 0f);
             Quaternion derechaAbierta = rotacionCerradaDerecha * Quaternion.Euler(0f, anguloPuertaDerecha, 0f);
 
+            // Abrimos gradualmente las dos puertas tras resolver la campana.
             puerta.localRotation = Quaternion.RotateTowards(puerta.localRotation, izquierdaAbierta, paso);
             puertaDerecha.localRotation = Quaternion.RotateTowards(puertaDerecha.localRotation, derechaAbierta, paso);
         }
@@ -106,6 +108,7 @@ namespace IRV.CampanaArmario
                     0.17f * Mathf.Sin(2f * Mathf.PI * 997f * t) +
                     0.09f * Mathf.Sin(2f * Mathf.PI * 1340f * t));
             }
+            // Generamos el sonido de campana combinando frecuencias que se apagan con el tiempo.
             AudioClip clip = AudioClip.Create("Toque_de_campana", muestras, 1, frecuenciaMuestreo, false);
             clip.SetData(datos, 0);
             return clip;

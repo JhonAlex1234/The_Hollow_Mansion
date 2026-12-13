@@ -45,6 +45,7 @@ public class VRDoorController : MonoBehaviour
     {
         if (isGrabbed && grabbingHand != null && isUnlocked)
         {
+            // Traducimos la posición de la mano en el ángulo de apertura de la puerta.
             float handAngle = GetHandAngle(grabbingHand.position);
 
             float difference =
@@ -65,6 +66,7 @@ public class VRDoorController : MonoBehaviour
             );
         }
 
+        // Reproducimos el sonido de apertura cuando la puerta empieza a girar.
         if (Mathf.Abs(currentAngle) > 3f && !sonidoAperturaReproducido)
         {
             if (fuenteAudio != null && sonidoAbrirPuerta != null)

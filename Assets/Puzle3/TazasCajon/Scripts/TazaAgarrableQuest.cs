@@ -63,6 +63,7 @@ namespace IRV.TazasCajon
             if (!ancla || !superficie || !superficie.enabled) return;
             if (controlador == OVRInput.Controller.LTouch && ocupanteIzquierda) return;
             if (controlador == OVRInput.Controller.RTouch && ocupanteDerecha) return;
+            // Solo permitimos coger la taza si el mando está cerca de su superficie.
             if (Vector3.Distance(superficie.ClosestPoint(ancla.position), ancla.position) > distanciaDeAgarre)
                 return;
 
@@ -70,6 +71,7 @@ namespace IRV.TazasCajon
             mando = controlador;
             if (controlador == OVRInput.Controller.LTouch) ocupanteIzquierda = this;
             else ocupanteDerecha = this;
+            // Mientras sostenemos la taza, la mano controla su posición y se suspende la gravedad.
             cuerpo.isKinematic = true;
             cuerpo.useGravity = false;
             cuerpo.linearVelocity = Vector3.zero;

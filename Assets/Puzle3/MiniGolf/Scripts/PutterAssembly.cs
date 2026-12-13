@@ -22,13 +22,16 @@ namespace MiniGolf
         public bool TrySnap()
         {
             if (IsAssembled || !socket || !looseHead || !putter) return false;
+            // Solo ensamblamos la cabeza cuando el jugador la ha soltado cerca del acople.
             if (looseHead.IsHeld) return false;
             if (Vector3.Distance(socket.position, looseHead.transform.position) > snapDistance) return false;
 
+            // Fijamos la cabeza a la varilla y dejamos el palo listo para jugar.
             looseHead.AttachTo(socket);
             putter.head = looseHead.transform;
             putter.assembly = this;
             IsAssembled = true;
+            // Reproducimos de inmediato el sonido mágico al unir cabeza y varilla.
             if (sonidoEncaje != null)
                 AudioSource.PlayClipAtPoint(sonidoEncaje, socket.position, 0.75f);
             return true;

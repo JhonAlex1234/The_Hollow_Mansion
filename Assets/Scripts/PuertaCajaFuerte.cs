@@ -37,6 +37,7 @@ public class PuertaCajaFuerte : MonoBehaviour
     {
         if (apertura != null) return;
 
+        // Elegimos el sonido de apertura configurado y lo reproducimos al empezar el movimiento.
         AudioClip clip = clipApertura != null ? clipApertura : sonidoApertura != null ? sonidoApertura.clip : null;
         if (sonidoApertura != null && clip != null)
         {
@@ -45,6 +46,7 @@ public class PuertaCajaFuerte : MonoBehaviour
             sonidoApertura.PlayOneShot(clip);
         }
 
+        // Animamos la puerta durante varios fotogramas sin bloquear el juego.
         apertura = StartCoroutine(AnimarApertura());
     }
 

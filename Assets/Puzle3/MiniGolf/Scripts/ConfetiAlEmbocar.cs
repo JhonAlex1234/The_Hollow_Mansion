@@ -18,6 +18,7 @@ public class ConfetiAlEmbocar : MonoBehaviour
         if (bola == null || confeti == null) return;
 
         bool embocada = bola.Holed;
+        // Lanzamos el confeti solo al pasar de no embocada a embocada.
         if (embocada && !estabaEmbocada)
             confeti.Play();
 

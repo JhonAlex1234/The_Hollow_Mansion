@@ -32,6 +32,7 @@ public class MetaXRDoorHandle : MonoBehaviour
 
     private void UpdateGrabAccess()
     {
+        // Impedimos agarrar el pomo mientras la cerradura sigue bloqueada.
         bool available = door != null && door.isUnlocked;
         if (canGrabHandle == available) return;
         canGrabHandle = available;
@@ -45,6 +46,7 @@ public class MetaXRDoorHandle : MonoBehaviour
         if (door == null || grabbable == null)
             return;
 
+        // Detectamos el comienzo y el final del agarre para mover la puerta.
         bool grabbed = grabbable.SelectingPointsCount > 0;
 
         if (grabbed && !wasGrabbed)

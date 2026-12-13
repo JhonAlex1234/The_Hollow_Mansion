@@ -211,6 +211,7 @@ public class KeyTurnController : MonoBehaviour
 
         // Medimos el giro del mando alrededor del eje real de la cerradura.
         // La dirección positiva coincide con la animación hacia la derecha.
+        // Medimos el giro real del mando desde el momento en que agarra la llave.
         Quaternion handDelta = activeHand.rotation * Quaternion.Inverse(handStartRotation);
         Quaternion rightTurnDelta = keySnapPoint.rotation * Quaternion.Inverse(keyTurnedPoint.rotation);
         rightTurnDelta.ToAngleAxis(out _, out Vector3 rightTurnAxis);
@@ -246,6 +247,7 @@ public class KeyTurnController : MonoBehaviour
         ApplyKeyPose();
 
 
+        // Desbloqueamos la puerta cuando el giro alcanza el umbral configurado.
         if (turnProgress >= unlockThreshold)
         {
             Unlock();

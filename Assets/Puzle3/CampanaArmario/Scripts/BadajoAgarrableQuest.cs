@@ -58,10 +58,12 @@ namespace IRV.CampanaArmario
         private void IntentarAgarrar(Transform ancla, OVRInput.Controller controlador)
         {
             if (!ancla || !superficie || !superficie.enabled) return;
+            // Solo agarramos el badajo cuando el mando está suficientemente cerca.
             if (Vector3.Distance(superficie.ClosestPoint(ancla.position), ancla.position) > distanciaDeAgarre)
                 return;
             mano = ancla;
             mando = controlador;
+            // Al agarrarlo, la mano pasa a controlar el badajo en lugar de la física.
             cuerpo.isKinematic = true;
             cuerpo.useGravity = false;
             cuerpo.linearVelocity = Vector3.zero;

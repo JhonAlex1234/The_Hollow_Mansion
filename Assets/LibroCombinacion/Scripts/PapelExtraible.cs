@@ -37,6 +37,7 @@ namespace IRV.Libro
             else if (Extraido && (evento.Type == PointerEventType.Unselect ||
                                    evento.Type == PointerEventType.Cancel))
             {
+                // Al soltar la hoja extraída, devolvemos el control a la física.
                 cuerpo.isKinematic = false;
                 cuerpo.useGravity = true;
             }
@@ -44,6 +45,7 @@ namespace IRV.Libro
 
         private void Extraer()
         {
+            // Separamos la hoja del libro sin alterar su posición en el mundo.
             transform.SetParent(null, true);
             Extraido = true;
         }

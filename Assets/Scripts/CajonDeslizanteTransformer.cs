@@ -76,12 +76,14 @@ public class CajonDeslizanteTransformer : MonoBehaviour, ITransformer
         if (agarrable == null || objetivo == null || agarrable.GrabPoints.Count == 0) return;
 
         // La mano y el cajón se calculan en el MISMO espacio: coordenadas locales del padre.
+        // Proyectamos el movimiento de la mano sobre el único eje permitido del cajón.
         float desplazamientoMano = Vector3.Dot(PosicionManoLocal() - manoAlEmpezar, DireccionAperturaLocal);
         float apertura = Mathf.Clamp(aperturaAlEmpezar + desplazamientoMano, 0f, recorridoMaximo);
 
         objetivo.localPosition = posicionCerrada + DireccionAperturaLocal * apertura;
         objetivo.localRotation = rotacionCerrada;
 
+        // Iniciamos el sonido cuando el cajón empieza a moverse de verdad.
         if (!sonidoIniciado && sonidoCajon != null && Mathf.Abs(apertura - aperturaAlEmpezar) >= 0.01f)
         {
             sonidoCajon.Play();

@@ -17,6 +17,7 @@ public class ClockPortalActivator : MonoBehaviour
             return;
         }
 
+        // Habilitamos el portal una sola vez cuando se resuelve el puzle.
         portal.SetActive(true);
         activated = true;
     }

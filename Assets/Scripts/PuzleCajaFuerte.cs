@@ -47,6 +47,7 @@ public class PuzleCajaFuerte : MonoBehaviour
 
         combinacion = new int[diales.Length];
         bool coincideConInicio;
+        // Generamos una combinación distinta de la posición inicial de los diales.
         do
         {
             coincideConInicio = true;
@@ -62,6 +63,7 @@ public class PuzleCajaFuerte : MonoBehaviour
     {
         if (Abierta || combinacion == null) return;
 
+        // Comprobamos que todos los diales estén sueltos y muestren la cifra esperada.
         bool correcta = true;
         for (int i = 0; i < diales.Length; i++)
         {
@@ -72,6 +74,7 @@ public class PuzleCajaFuerte : MonoBehaviour
             }
         }
 
+        // Exigimos que la combinación se mantenga estable antes de abrir la caja.
         tiempoCorrecto = correcta ? tiempoCorrecto + Time.deltaTime : 0f;
         if (tiempoCorrecto < segundosEstables) return;
 

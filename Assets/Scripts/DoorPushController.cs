@@ -18,6 +18,7 @@ public class DoorPushController : MonoBehaviour
 
     void Update()
     {
+        // Abrimos esta puerta solo si está desbloqueada y el jugador toca su zona de activación.
         float targetAngle = isUnlocked && playerContacts > 0
             ? openAngle
             : 0f;
@@ -40,6 +41,7 @@ public class DoorPushController : MonoBehaviour
     {
         if (IsPlayer(other))
         {
+            // Contamos los colliders del jugador presentes para no cerrar la puerta antes de tiempo.
             playerContacts++;
 
         }

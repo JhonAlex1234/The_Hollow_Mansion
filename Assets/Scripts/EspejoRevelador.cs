@@ -95,6 +95,7 @@ public class EspejoRevelador : MonoBehaviour
         bool visible = iluminado || (conservarRevelado && descubierto);
 
         // Misma condicion y mismo clip que en el puzle original.
+        // Reproducimos el sonido una sola vez al comenzar el revelado.
         if (visible && !mensajeVisibleAnterior &&
             fuenteAudio != null && sonidoRevelacion != null &&
             !fuenteAudio.isPlaying)
@@ -123,6 +124,7 @@ public class EspejoRevelador : MonoBehaviour
     private bool HazAlcanzaEspejo(out Vector3 puntoImpacto)
     {
         puntoImpacto = Vector3.zero;
+        // Requerimos que la linterna especial esté encendida y agarrada.
         if (!linternaEspecial.FocoListo || linternaEspecial.PuntosDeAgarre == 0)
             return false;
 
@@ -167,6 +169,7 @@ public class EspejoRevelador : MonoBehaviour
         bloque.SetFloat(RevealSoftness, Mathf.Min(suavidadBorde, radioRevelado * 0.95f));
         bloque.SetFloat(RevealIntensity, intensidadActual);
         bloque.SetFloat(RevealFull, revelarTodo ? 1f : 0f);
+        // Actualizamos el efecto visual del espejo sin crear un material nuevo.
         inscripcionRenderer.SetPropertyBlock(bloque);
     }
 }

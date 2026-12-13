@@ -41,6 +41,7 @@ namespace IRV.JardinPuzle3
             cuerpo.useGravity = false;
             cabeza.transform.SetParent(cajon, true);
             cabeza.transform.position = ensamblaje.headSpawn.position;
+            // Impedimos coger la cabeza del putter mientras el compartimento sigue cerrado.
             cabeza.GetComponent<Grabbable>().enabled = false;
             foreach (GrabInteractable interactable in cabeza.GetComponents<GrabInteractable>())
                 interactable.enabled = false;
@@ -51,6 +52,7 @@ namespace IRV.JardinPuzle3
 
         private void Update()
         {
+            // Liberamos la cabeza solo después de resolver el puzle de la taza y abrir la puerta.
             if (CabezaLiberada || !cabeza || !tazas.Resuelto || tazas.Apertura < 0.30f) return;
             CabezaLiberada = true;
             cabeza.transform.SetParent(ensamblaje.transform, true);

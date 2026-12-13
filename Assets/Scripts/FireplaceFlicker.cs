@@ -16,6 +16,7 @@ public sealed class FireplaceFlicker : MonoBehaviour
 
     private void Update()
     {
+        // Variamos suavemente la intensidad de la luz para imitar el fuego.
         float noise = Mathf.PerlinNoise(Time.time * speed, 0.37f);
         fireLight.intensity = baseIntensity + variation * (noise * 2f - 1f);
     }

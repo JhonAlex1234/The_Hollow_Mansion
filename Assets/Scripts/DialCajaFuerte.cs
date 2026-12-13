@@ -48,10 +48,12 @@ public class DialCajaFuerte : MonoBehaviour
 
     private void ActualizarCifra()
     {
+        // Convertimos el giro del dial en diez posiciones de 36 grados.
         float giro = Mathf.DeltaAngle(anguloInicial, rueda.localEulerAngles.z);
         int pasos = Mathf.RoundToInt(giro / 36f) * (sentidoInverso ? -1 : 1);
         int cifraAnterior = CifraActual;
         CifraActual = ((cifraInicial + pasos) % 10 + 10) % 10;
+        // Reproducimos un clic solo cuando cambia la cifra visible.
         if (sonidoListo && CifraActual != cifraAnterior && sonidoDial != null && sonidoDial.clip != null)
         {
             sonidoDial.PlayOneShot(sonidoDial.clip);

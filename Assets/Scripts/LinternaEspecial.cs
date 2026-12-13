@@ -8,6 +8,7 @@ public class LinternaEspecial : MonoBehaviour
     [SerializeField] private Grabbable agarrable;
 
     public Light Foco => foco;
+    // Solo aceptamos un foco de tipo Spot activo en la linterna especial.
     public bool FocoListo => foco != null && foco.enabled && foco.gameObject.activeInHierarchy
         && foco.type == LightType.Spot;
     public int PuntosDeAgarre => agarrable != null ? agarrable.GrabPoints.Count : 0;

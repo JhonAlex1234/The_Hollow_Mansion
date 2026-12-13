@@ -58,6 +58,7 @@ namespace MiniGolf
 
         public void Hit(Vector3 velocity)
         {
+            // Rechazamos golpes duplicados o demasiado suaves antes de mover la bola.
             if (Holed || IsHeld ||
                 Time.time - lastHit < 0.2f || velocity.magnitude < 0.08f) return;
             lastHit = Time.time;
@@ -70,8 +71,10 @@ namespace MiniGolf
 
         public void CompleteHole(Transform restingPoint = null)
         {
+            // Solo aceptamos la embocada si la bola recibió un golpe válido y ya no está agarrada.
             if (Holed || !shotEligible || Strokes == 0 || IsHeld || body.isKinematic) return;
             Holed = true;
+            // Reproducimos el sonido de la bola al caer en la cazoleta.
             PlayCupDropSound();
             shotEligible = false;
             body.linearVelocity = Vector3.zero;

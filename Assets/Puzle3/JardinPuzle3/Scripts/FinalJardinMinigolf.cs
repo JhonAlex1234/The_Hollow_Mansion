@@ -33,11 +33,13 @@ namespace IRV.JardinPuzle3
             source.loop = false;
             source.spatialBlend = 0f;
             source.volume = volumenMusicaFinal;
+            // Esperamos a que termine el sonido de la cazoleta antes de iniciar la música final.
             source.PlayDelayed(bola.CupDropSoundDuration + 0.15f);
         }
 
         private void Update()
         {
+            // Activamos el final una sola vez cuando la bola entra válidamente en el hoyo.
             if (FinalActivado || !bola.Holed) return;
             FinalActivado = true;
             if (bola.scoreboard && bola.scoreboard.TryGetComponent<GolfScoreboard>(out var marcador))

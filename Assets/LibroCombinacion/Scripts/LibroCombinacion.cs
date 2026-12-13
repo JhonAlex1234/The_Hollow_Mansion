@@ -39,12 +39,14 @@ namespace IRV.Libro
         private void Start()
         {
             if (contienePista && cajaFuerte != null)
+                // Mostramos en el libro la combinación generada por la caja fuerte.
                 textoCombinacion.text = cajaFuerte.CombinacionTexto;
         }
 
         private void Update()
         {
             float giro = Mathf.Abs(Mathf.DeltaAngle(anguloCerrado, portada.localEulerAngles.y));
+            // Revelamos la pista cuando la portada supera el ángulo de apertura.
             bool abiertaAhora = giro >= anguloParaMostrar;
             if (abiertaAhora == Abierto) return;
 

@@ -23,6 +23,7 @@ public sealed class RoomAudioAmbience : MonoBehaviour
 
     private void LateUpdate()
     {
+        // Comprobamos si el oyente está dentro de la habitación.
         bool inside = listener != null && roomBounds.Contains(listener.position);
         float targetVolume = 0f;
         if (inside)
@@ -37,6 +38,7 @@ public sealed class RoomAudioAmbience : MonoBehaviour
             if (targetVolume > 0f && !source.isPlaying) source.Play();
         }
 
+        // Fundimos el volumen para que el ambiente no cambie bruscamente al cruzar el límite.
         source.volume = Mathf.MoveTowards(source.volume, targetVolume,
             volume * Time.unscaledDeltaTime / fadeSeconds);
         if (!inside && source.volume <= 0f && source.isPlaying) source.Stop();
